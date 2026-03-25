@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Philippine EPI Vaccine Reference Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f5f0;--surface:#ffffff;--surface2:#f0ede6;--border:rgba(0,0,0,0.09);--border2:rgba(0,0,0,0.15);--text:#1a1916;--text2:#5a5750;--text3:#8a8780;--accent:#1a5c3a;--accent-light:#e8f2ec;--accent2:#8b3a0f;--accent2-light:#fdf0ea;--blue:#1a3d6b;--blue-light:#e8eef7;--purple:#3d2870;--purple-light:#eeebf8;--amber:#7a4a0a;--amber-light:#fdf3e3;--coral:#8b2a2a;--coral-light:#fdeaea;--gray:#4a4844;--gray-light:#f0ede6;--teal:#0f5c4a;--teal-light:#e5f4ef;--red:#7a1a1a;--red-light:#fdf0f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+/* HEADER */
+.site-header{background:var(--accent);color:#fff;padding:3rem 2rem 2.5rem;position:relative;overflow:hidden}
+.site-header::before{content:'';position:absolute;top:-60px;right:-60px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,0.05)}
+.site-header::after{content:'';position:absolute;bottom:-40px;left:30%;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,0.04)}
+.header-inner{max-width:1160px;margin:0 auto;position:relative;z-index:1}
+.header-flag{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-bottom:.8rem}
+.header-title{font-family:'DM Serif Display',serif;font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.1;margin-bottom:.7rem}
+.header-title em{font-style:italic;opacity:.85}
+.header-sub{font-size:13px;opacity:.7;max-width:600px;line-height:1.6}
+.header-meta{margin-top:1.5rem;display:flex;gap:1rem;flex-wrap:wrap}
+.meta-chip{font-size:11px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);border-radius:20px;padding:4px 12px}
+/* NAV */
+.nav-tabs{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.nav-inner{max-width:1160px;margin:0 auto;display:flex;gap:0;padding:0 1rem;overflow-x:auto}
+.nav-tab{padding:13px 16px;font-size:12px;font-weight:500;color:var(--text2);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all .15s;user-select:none}
+.nav-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.nav-tab:hover:not(.active){color:var(--text)}
+/* MAIN */
+.main{max-width:1160px;margin:0 auto;padding:2rem 1rem 4rem}
+.section{display:none}
+.section.active{display:block}
+.section-header{margin-bottom:1.5rem}
+.section-title{font-family:'DM Serif Display',serif;font-size:1.5rem;color:var(--text);margin-bottom:.3rem}
+.section-desc{font-size:12px;color:var(--text2)}
+/* BADGES */
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:500;white-space:nowrap;margin-bottom:2px}
+.b-live{background:var(--teal-light);color:var(--teal)}
+.b-inact{background:var(--blue-light);color:var(--blue)}
+.b-toxoid{background:var(--amber-light);color:var(--amber)}
+.b-recombo{background:var(--purple-light);color:var(--purple)}
+.b-conjugate{background:var(--teal-light);color:var(--teal)}
+.b-combo{background:var(--gray-light);color:var(--gray)}
+.b-freeze{background:var(--blue-light);color:var(--blue)}
+.b-liquid{background:var(--teal-light);color:var(--teal)}
+.b-yes{background:var(--coral-light);color:var(--coral)}
+.b-no{background:var(--teal-light);color:var(--teal)}
+.b-common{background:#fff8e6;color:#7a5000}
+.b-adverse{background:var(--coral-light);color:var(--coral)}
+.b-serious{background:var(--red-light);color:var(--red)}
+.b-warn{background:var(--amber-light);color:var(--amber)}
+/* SCHEDULE TIMELINE */
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:1.2rem}
+.leg{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text2)}
+.leg-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.timeline-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--border);background:var(--surface)}
+.timeline-grid{display:grid;grid-template-columns:170px repeat(14,minmax(58px,1fr));min-width:980px}
+.tg-corner{background:var(--surface2);border-bottom:1px solid var(--border);border-right:1px solid var(--border);padding:8px 10px;font-size:10px;font-weight:500;color:var(--text3)}
+.tg-age{background:var(--surface2);border-bottom:1px solid var(--border);border-right:1px solid var(--border);padding:8px 6px;font-size:10px;font-weight:500;color:var(--text2);text-align:center}
+.tg-section{grid-column:1/-1;background:var(--surface2);border-bottom:1px solid var(--border);padding:5px 12px;font-size:10px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:.06em}
+.tg-label{border-bottom:1px solid var(--border);border-right:1px solid var(--border);padding:8px 10px;display:flex;flex-direction:column;gap:2px;background:var(--surface)}
+.tg-vname{font-size:12px;font-weight:500;color:var(--text)}
+.tg-vsub{font-size:10px;color:var(--text3)}
+.tg-cell{border-bottom:1px solid var(--border);border-right:1px solid var(--border);display:flex;align-items:center;justify-content:center;padding:5px;min-height:48px;background:var(--surface);transition:background .1s}
+.tg-cell:hover{background:var(--surface2)}
+.dose-pill{border-radius:20px;padding:3px 9px;font-size:10px;font-weight:500;cursor:default;white-space:nowrap;position:relative}
+.tip-wrap{position:relative;display:inline-flex}
+.tip-wrap:hover .tooltip{display:block}
+.tooltip{display:none;position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:10px 12px;font-size:11px;color:var(--text);line-height:1.55;width:220px;z-index:200;box-shadow:0 4px 16px rgba(0,0,0,.10);pointer-events:none}
+.tooltip strong{font-weight:500;display:block;margin-bottom:4px;font-size:12px;color:var(--accent)}
+/* TABLE */
+.filter-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.2rem}
+.filter-btn{font-size:11px;padding:5px 12px;border-radius:20px;border:1px solid var(--border2);background:var(--surface);color:var(--text2);cursor:pointer;transition:all .15s;font-family:'DM Sans',sans-serif}
+.filter-btn:hover{border-color:var(--accent);color:var(--accent)}
+.filter-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.table-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;min-width:1100px;font-size:12px}
+thead tr{background:var(--surface2)}
+th{padding:10px;text-align:left;font-weight:500;font-size:11px;color:var(--text2);border-bottom:1px solid var(--border2);white-space:nowrap}
+td{padding:9px 10px;vertical-align:top;border-bottom:1px solid var(--border);color:var(--text);line-height:1.5;background:var(--surface)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--surface2)}
+.vname{font-weight:500;font-size:12px}
+.vabbr{font-size:10px;color:var(--text3);margin-top:2px}
+.cell-note{font-size:10px;color:var(--text3);margin-top:3px}
+.sec-divider td{background:var(--surface2);font-size:10px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;padding:5px 10px}
+.comp-box{border:1px solid var(--border);border-radius:6px;padding:6px 8px;margin-bottom:4px}
+.comp-box:last-child{margin-bottom:0}
+.comp-label{font-size:11px;font-weight:500;color:var(--text);margin-bottom:3px}
+.comp-note{font-size:10px;color:var(--text3);margin-top:2px;line-height:1.5}
+/* CARDS */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.4rem}
+.card-title{font-weight:500;font-size:14px;margin-bottom:.6rem;color:var(--text)}
+.card-body{font-size:12px;color:var(--text2);line-height:1.7}
+.card-accent{border-left:3px solid var(--accent);border-radius:0;padding-left:1rem}
+.card-warn{border-left:3px solid #c47c00;border-radius:0;padding-left:1rem}
+.card-red{border-left:3px solid #8b2a2a;border-radius:0;padding-left:1rem}
+/* INFO BOXES */
+.info-box{border-radius:10px;padding:12px 16px;margin-bottom:1rem;font-size:12px;line-height:1.7}
+.info-green{background:var(--accent-light);border:1px solid rgba(26,92,58,.2);color:#0f3d26}
+.info-red{background:var(--red-light);border:1px solid rgba(139,42,42,.2);color:var(--red)}
+.info-amber{background:var(--amber-light);border:1px solid rgba(122,74,10,.2);color:var(--amber)}
+.info-blue{background:var(--blue-light);border:1px solid rgba(26,61,107,.2);color:var(--blue)}
+.info-title{font-weight:500;font-size:13px;margin-bottom:6px;display:block}
+/* SIDE EFFECTS */
+.vax-se-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-bottom:1rem;overflow:hidden}
+.vax-se-header{background:var(--surface2);padding:10px 16px;display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
+.vax-se-header:hover{background:#e8e5de}
+.vax-se-name{font-weight:500;font-size:13px;color:var(--text)}
+.vax-se-body{padding:16px;display:none}
+.vax-se-body.open{display:block}
+.se-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:10px}
+@media(max-width:600px){.se-grid{grid-template-columns:1fr}}
+.se-col h4{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.se-list{list-style:none;display:flex;flex-direction:column;gap:5px}
+.se-list li{font-size:12px;color:var(--text2);padding-left:14px;position:relative;line-height:1.5}
+.se-list li::before{content:'';position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%}
+.se-common li::before{background:#c47c00}
+.se-adverse li::before{background:var(--coral)}
+.se-serious li::before{background:var(--red)}
+.koch-box{background:#fff8f0;border:1px solid rgba(139,58,15,.2);border-radius:8px;padding:12px 14px;margin-top:10px;font-size:12px;color:var(--text2);line-height:1.7}
+.koch-box strong{color:#7a3a0a;display:block;margin-bottom:4px}
+/* LAWS */
+.law-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.4rem;margin-bottom:1rem}
+.law-header{display:flex;align-items:flex-start;gap:12px;margin-bottom:8px}
+.law-badge{min-width:52px;height:52px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;text-align:center;flex-shrink:0;line-height:1.2;padding:4px}
+.law-title{font-weight:500;font-size:13px;color:var(--text);margin-bottom:3px}
+.law-year{font-size:11px;color:var(--text3)}
+.law-body{font-size:12px;color:var(--text2);line-height:1.7}
+/* COLD CHAIN */
+.temp-table{width:100%;border-collapse:collapse;font-size:12px;border-radius:12px;overflow:hidden;border:1px solid var(--border)}
+.temp-table th{background:var(--surface2);padding:10px 12px;text-align:left;font-weight:500;font-size:11px;color:var(--text2);border-bottom:1px solid var(--border2)}
+.temp-table td{padding:9px 12px;border-bottom:1px solid var(--border);color:var(--text);background:var(--surface);line-height:1.5}
+.temp-table tr:last-child td{border-bottom:none}
+.temp-table tr:hover td{background:var(--surface2)}
+/* FIC/CIC */
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:640px){.compare-grid{grid-template-columns:1fr}}
+.compare-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.4rem}
+.compare-card.fic{border-top:3px solid var(--accent)}
+.compare-card.cic{border-top:3px solid var(--blue)}
+.compare-title{font-family:'DM Serif Display',serif;font-size:1.1rem;margin-bottom:.4rem}
+.compare-sub{font-size:11px;color:var(--text3);margin-bottom:.8rem}
+.compare-body{font-size:12px;color:var(--text2);line-height:1.7}
+.vax-checklist{list-style:none;display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.vax-checklist li{font-size:12px;color:var(--text2);padding-left:18px;position:relative}
+.vax-checklist li::before{content:'✓';position:absolute;left:0;color:var(--accent);font-size:11px;font-weight:500}
+/* NEW VACCINES */
+.new-vax-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.3rem 1.5rem;margin-bottom:1rem}
+.new-vax-header{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px}
+.new-vax-badge{background:var(--accent);color:#fff;border-radius:8px;padding:6px 12px;font-size:11px;font-weight:500;white-space:nowrap}
+.new-vax-title{font-weight:500;font-size:14px;color:var(--text);margin-bottom:2px}
+.new-vax-sub{font-size:11px;color:var(--text3)}
+.new-vax-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:10px}
+.new-vax-field{background:var(--surface2);border-radius:8px;padding:8px 10px}
+.nvf-label{font-size:10px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.nvf-value{font-size:12px;color:var(--text)}
+/* REFERENCES */
+.ref-list{list-style:none;display:flex;flex-direction:column;gap:8px}
+.ref-list li{font-size:12px;color:var(--text2);line-height:1.6;padding-left:1.5rem;position:relative}
+.ref-list li::before{content:attr(data-n);position:absolute;left:0;color:var(--text3);font-size:11px;top:1px}
+.ref-list a{color:var(--accent);text-decoration:none}
+.ref-list a:hover{text-decoration:underline}
+.ref-note{margin-top:1.2rem;font-size:11px;color:var(--text3);background:var(--surface2);border-radius:8px;padding:10px 14px;line-height:1.6}
+/* FOOTER */
+.site-footer{background:var(--surface);border-top:1px solid var(--border);padding:1.5rem 2rem;text-align:center;font-size:11px;color:var(--text3)}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-flag">Republic of the Philippines &mdash; Department of Health</div>
+    <h1 class="header-title">Expanded Program on<br><em>Immunization</em> Reference Guide</h1>
+    <p class="header-sub">Comprehensive vaccine reference for health workers — schedule, classification, cold chain, laws, contraindications, side effects, and more.</p>
+    <div class="header-meta">
+      <span class="meta-chip">8+ Vaccines</span>
+      <span class="meta-chip">DOH EPI Guidelines</span>
+      <span class="meta-chip">WHO Cold Chain Standards</span>
+      <span class="meta-chip">Updated 2024</span>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-tabs">
+  <div class="nav-inner">
+    <div class="nav-tab active" data-tab="schedule">Dose Schedule</div>
+    <div class="nav-tab" data-tab="table">Vaccine Details</div>
+    <div class="nav-tab" data-tab="sideeffects">Side Effects</div>
+    <div class="nav-tab" data-tab="coldchain">Cold Chain</div>
+    <div class="nav-tab" data-tab="contraindications">Contraindications</div>
+    <div class="nav-tab" data-tab="fic-cic">FIC vs CIC</div>
+    <div class="nav-tab" data-tab="newvax">New Vaccines</div>
+    <div class="nav-tab" data-tab="laws">Laws &amp; Policy</div>
+    <div class="nav-tab" data-tab="types">Vaccine Types</div>
+    <div class="nav-tab" data-tab="references">References</div>
+  </div>
+</nav>
+
+<main class="main">
+
+<!-- ===== TAB 1: SCHEDULE ===== -->
+<section class="section active" id="tab-schedule">
+  <div class="section-header">
+    <h2 class="section-title">Immunization Dose Schedule</h2>
+    <p class="section-desc">Hover over any dose pill for route, site, and volume details. Color indicates vaccine type.</p>
+  </div>
+  <div class="legend">
+    <div class="leg"><div class="leg-dot" style="background:#1D9E75"></div>Live attenuated</div>
+    <div class="leg"><div class="leg-dot" style="background:#185FA5"></div>Inactivated / killed</div>
+    <div class="leg"><div class="leg-dot" style="background:#BA7517"></div>Toxoid</div>
+    <div class="leg"><div class="leg-dot" style="background:#534AB7"></div>Recombinant subunit</div>
+    <div class="leg"><div class="leg-dot" style="background:#D85A30"></div>Conjugate subunit</div>
+    <div class="leg"><div class="leg-dot" style="background:#888780"></div>Combination</div>
+  </div>
+  <div class="timeline-wrap">
+    <div class="timeline-grid">
+      <div class="tg-corner">Vaccine</div>
+      <div class="tg-age">Birth</div><div class="tg-age">6 wks</div><div class="tg-age">10 wks</div><div class="tg-age">14 wks</div>
+      <div class="tg-age">6 mo</div><div class="tg-age">9 mo</div><div class="tg-age">12 mo</div><div class="tg-age">15 mo</div>
+      <div class="tg-age">18 mo</div><div class="tg-age">24 mo</div><div class="tg-age">30 mo</div>
+      <div class="tg-age">Preg. 27–36 wks</div><div class="tg-age">Catch-up</div><div class="tg-age">Every 10 yrs</div>
+      <div class="tg-section">Infant / Child Vaccines</div>
+      <div class="tg-label"><span class="tg-vname">BCG</span><span class="tg-vsub">Live attenuated</span></div>
+      <div class="tg-cell"><div class="tip-wrap"><div class="dose-pill" style="background:#e5f4ef;color:#0f5c4a">Dose 1</div><div class="tooltip"><strong>BCG — Dose 1</strong>At birth (as early as possible)<br>Route: Intradermal (ID)<br>Site: Right deltoid region<br>Amount: 0.05 mL (neonates)<br>Discard 6 hrs after reconstitution</div></div></div>
+      <div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div>
+      <div class="tg-label"><span class="tg-vname">Hepatitis B</span><span class="tg-vsub">Recombinant subunit</span></div>
+      <div class="tg-cell"><div class="tip-wrap"><div class="dose-pill" style="background:#eeebf8;color:#3d2870">BD</div><div class="tooltip"><strong>HepB — Birth dose</strong>Within 12 hrs of birth<br>Route: IM<br>Site: Anterolateral thigh<br>Amount: 0.5 mL</div></div></div>
+      <div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div>
+      <div class="tg-label"><span class="tg-vname">Pentavalent</span><span class="tg-vsub">DTwP-HepB-Hib</span></div>
+      <div class="tg-cell"></div>
+      <div class="tg-cell"><div class="tip-wrap"><div class="dose-pill" style="background:#f0ede6;color:#4a4844">DPT1</div><div class="tooltip"><strong>Pentavalent — Dose 1</strong>6 weeks<br>Route: IM, anterolateral thigh<br>0.5 mL | Min. 4-week interval</div></div></div>
+      <div class="tg-cell"><div class="tip-wrap"><div class="dose-pill" style="background:#f0ede6;color:#4a4844">DPT2</div><div class="tooltip"><strong>Pentavalent — Dose 2</strong>10 weeks<br>Route: IM, anterolateral thigh, 0.5 mL</div></div></div>
+      <div class="tg-cell"><div class="tip-wrap"><div class="dose-pill" style="background:#f0ede6;color:#4a4844">DPT3</div><div class="tooltip"><strong>Pentavalent — Dose 3</strong>14 weeks<br>Route: IM, anterolateral thigh, 0.5 mL</div></div></div>
+      <div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div>
+      <div class="tg-label"><span class="tg-vname">OPV (bOPV)</span><span class="tg-vsub">Live attenuated</span></div>
+      <div class="tg-cell"></div>
+      <div class="tg-cell"><div class="tip-wrap"><div class="dose-pill" style="background:#e5f4ef;color:#0f5c4a">OPV1</div><div class="tooltip"><strong>OPV — Dose 1</strong>6 weeks | Route: Oral<br>2 drops into mouth<br>Co-given with DPT1 &amp; PCV1</div></div></div>
+      <div class="tg-cell"><div class="tip-wrap"><div class="dose-pill" style="background:#e5f4ef;color:#0f5c4a">OPV2</div><div class="tooltip"><strong>OPV — Dose 2</strong>10 weeks | Route: Oral<br>2 drops | Co-given with DPT2</div></div></div>
+      <div class="tg-cell"><div class="tip-wrap"><div class="dose-pill" style="background:#e5f4ef;color:#0f5c4a">OPV3</div><div class="tooltip"><strong>OPV — Dose 3</strong>14 weeks | Route: Oral<br>2 drops | Co-given with DPT3 &amp; IPV</div></div></div>
+      <div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div>
+      <div class="tg-label"><span class="tg-vname">IPV (Salk)</span><span class="tg-vsub">Inactivated (killed virus)</span></div>
+      <div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div>
+      <div class="tg-cell"><div class="tip-wrap"><div class="dose-pill" style="background:#e8eef7;color:#1a3d6b">Dose 1</div><div class="tooltip"><strong>IPV — Dose 1</strong>14 weeks<br>Route: IM or SC, anterolateral thigh<br>0.5 mL | Co-given with DPT3/OPV3</div></div></div>
+      <div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div>
+      <div class="tg-label"><span class="tg-vname">PCV13</span><span class="tg-vsub">Conjugate subunit</span></div>
+      <div class="tg-cell"></div>
+      <div class="tg-cell"><div class="tip-wrap"><div class="dose-pill" style="background:#fdf0ea;color:#8b3a0f">PCV1</div><div class="tooltip"><strong>PCV13 — Dose 1</strong>6 weeks | IM, anterolateral thigh, 0.5 mL</div></div></div>
+      <div class="tg-cell"><div class="tip-wrap"><div class="dose-pill" style="background:#fdf0ea;color:#8b3a0f">PCV2</div><div class="tooltip"><strong>PCV13 — Dose 2</strong>10 weeks | IM, anterolateral thigh, 0.5 mL</div></div></div>
+      <div class="tg-cell"><div class="tip-wrap"><div class="dose-pill" style="background:#fdf0ea;color:#8b3a0f">PCV3</div><div class="tooltip"><strong>PCV13 — Dose 3</strong>14 weeks | IM, anterolateral thigh, 0.5 mL</div></div></div>
+      <div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div>
+      <div class="tg-label"><span class="tg-vname">Rotavirus</span><span class="tg-vsub">Live attenuated (oral)</span></div>
+      <div class="tg-cell"></div>
+      <div class="tg-cell"><div class="tip-wrap"><div class="dose-pill" style="background:#e5f4ef;color:#0f5c4a">RV1</div><div class="tooltip"><strong>Rotavirus — Dose 1</strong>6 weeks (minimum age)<br>Route: Oral | 1.5 mL or 2 mL<br>Must start before 15 weeks of age</div></div></div>
+      <div class="tg-cell"><div class="tip-wrap"><div class="dose-pill" style="background:#e5f4ef;color:#0f5c4a">RV2</div><div class="tooltip"><strong>Rotavirus — Dose 2</strong>10 weeks<br>Route: Oral<br>2-dose series complete (Rotarix) or 3-dose (RotaTeq)</div></div></div>
+      <div class="tg-cell"><div class="tip-wrap"><div class="dose-pill" style="background:#e5f4ef;color:#0f5c4a">RV3*</div><div class="tooltip"><strong>Rotavirus — Dose 3 (if RotaTeq)</strong>14 weeks<br>Route: Oral<br>*Only for 3-dose brand (RotaTeq). Not needed for Rotarix (2-dose).<br>Must complete before 32 weeks of age.</div></div></div>
+      <div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div>
+      <div class="tg-label"><span class="tg-vname">MCV / MMR</span><span class="tg-vsub">Live attenuated</span></div>
+      <div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div>
+      <div class="tg-cell"><div class="tip-wrap"><div class="dose-pill" style="background:#e5f4ef;color:#0f5c4a">MCV1</div><div class="tooltip"><strong>MCV — Dose 1 (Measles)</strong>9 months<br>Route: SC, right outer upper arm<br>0.5 mL reconstituted<br>Discard 6 hrs after reconstitution</div></div></div>
+      <div class="tg-cell"></div>
+      <div class="tg-cell"><div class="tip-wrap"><div class="dose-pill" style="background:#e5f4ef;color:#0f5c4a">MMR2</div><div class="tooltip"><strong>MMR — Dose 2</strong>12–15 months<br>Route: SC, right outer upper arm<br>0.5 mL reconstituted<br>Min. 4-week interval from MCV1</div></div></div>
+      <div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div>
+      <div class="tg-section">Maternal / Women of Childbearing Age</div>
+      <div class="tg-label"><span class="tg-vname">Td / Tdap</span><span class="tg-vsub">Toxoid</span></div>
+      <div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div><div class="tg-cell"></div>
+      <div class="tg-cell"><div class="tip-wrap"><div class="dose-pill" style="background:#fdf3e3;color:#7a4a0a">Td1</div><div class="tooltip"><strong>Td — Dose 1</strong>Initial dose for unimmunized woman<br>Route: IM, Deltoid, 0.5 mL</div></div></div>
+      <div class="tg-cell"></div>
+      <div class="tg-cell"><div class="tip-wrap"><div class="dose-pill" style="background:#fdf3e3;color:#7a4a0a">Td3</div><div class="tooltip"><strong>Td — Dose 3</strong>6 months after Td1<br>Route: IM, Deltoid, 0.5 mL</div></div></div>
+      <div class="tg-cell"><div class="tip-wrap"><div class="dose-pill" style="background:#fdf3e3;color:#7a4a0a">Tdap</div><div class="tooltip"><strong>Tdap — Pregnancy dose</strong>27–36 weeks AOG each pregnancy<br>IM, Deltoid, 0.5 mL<br>Protects newborn from pertussis</div></div></div>
+      <div class="tg-cell"><div class="tip-wrap"><div class="dose-pill" style="background:#fdf3e3;color:#7a4a0a">Td4–5</div><div class="tooltip"><strong>Td — Doses 4 &amp; 5</strong>Td4: 18 months after Td3<br>Td5: 30 months after Td4<br>Completes 5-dose series</div></div></div>
+      <div class="tg-cell"><div class="tip-wrap"><div class="dose-pill" style="background:#fdf3e3;color:#7a4a0a">Boost</div><div class="tooltip"><strong>Td — Booster</strong>Every 10 years for fully immunized<br>IM, Deltoid, 0.5 mL</div></div></div>
+    </div>
+  </div>
+  <p style="font-size:11px;color:var(--text3);margin-top:.8rem;padding:0 2px;">Hover over dose pills for details. Td doses shown at approximate positions for an unimmunized woman. *Rotavirus Dose 3 only for RotaTeq (3-dose brand); Rotarix requires 2 doses only.</p>
+</section>
+
+<!-- ===== TAB 2: VACCINE DETAILS ===== -->
+<section class="section" id="tab-table">
+  <div class="section-header">
+    <h2 class="section-title">Vaccine Details</h2>
+    <p class="section-desc">Full reference: form, type, route, site, dose, storage, and open-vial policy per vaccine.</p>
+  </div>
+  <div class="filter-row">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="infant">Infant / child</button>
+    <button class="filter-btn" data-filter="women">Women / maternal</button>
+    <button class="filter-btn" data-filter="freeze">Freeze-dried</button>
+    <button class="filter-btn" data-filter="liquid">Liquid</button>
+    <button class="filter-btn" data-filter="live">Live attenuated</button>
+    <button class="filter-btn" data-filter="inact">Inactivated / toxoid / recombinant</button>
+  </div>
+  <div class="table-wrap">
+    <table id="detail-table">
+      <thead><tr>
+        <th style="min-width:130px">Vaccine</th><th style="min-width:185px">Type / Classification</th>
+        <th>Protects Against</th><th>Physical Form</th><th>Route</th><th>Site</th>
+        <th>Dose</th><th style="min-width:110px">Schedule</th>
+        <th style="min-width:130px">Discard After Opening</th>
+        <th>Heat</th><th>Light</th><th>Freeze OK?</th><th style="min-width:110px">Storage</th>
+      </tr></thead>
+      <tbody>
+        <tr class="sec-divider"><td colspan="13">Infant / Child Vaccines</td></tr>
+        <tr data-cat="infant freeze live">
+          <td><div class="vname">BCG</div><div class="vabbr">Bacillus Calmette-Guérin</div></td>
+          <td><span class="badge b-live">Live attenuated</span><div class="cell-note">Weakened <em>M. bovis</em>. Living bacteria — no killed organisms.</div></td>
+          <td>Tuberculosis (extrapulmonary, miliary, meningeal)</td>
+          <td><span class="badge b-freeze">Freeze-dried</span><div class="cell-note">Supplied with diluent</div></td>
+          <td>Intradermal (ID)</td><td>Right deltoid</td>
+          <td>0.05 mL (&lt;1 yr)<br>0.1 mL (≥1 yr)</td>
+          <td>1 dose at birth</td>
+          <td><strong>6 hours</strong> after reconstitution or end of session. Open vial policy does NOT apply.</td>
+          <td><span class="badge b-yes">Yes</span></td><td><span class="badge b-yes">Yes</span></td>
+          <td><span class="badge b-no">No</span></td><td>+2°C to +8°C</td>
+        </tr>
+        <tr data-cat="infant liquid inact">
+          <td><div class="vname">Hepatitis B (BD)</div><div class="vabbr">HepB Birth Dose</div></td>
+          <td><span class="badge b-recombo">Recombinant subunit</span><div class="cell-note">HBsAg in yeast via rDNA. Not mRNA. No organism.</div></td>
+          <td>Hepatitis B, liver cancer</td>
+          <td><span class="badge b-liquid">Liquid</span></td>
+          <td>IM</td><td>Anterolateral thigh</td><td>0.5 mL</td>
+          <td>Within 12 hrs of birth<div class="cell-note">+3 more via pentavalent</div></td>
+          <td><strong>Up to 28 days</strong> if WHO open vial policy met</td>
+          <td><span class="badge b-yes">Yes</span></td><td><span class="badge b-no">No</span></td>
+          <td><span class="badge b-no">Do NOT freeze</span></td><td>+2°C to +8°C</td>
+        </tr>
+        <tr data-cat="infant liquid inact">
+          <td><div class="vname">Pentavalent</div><div class="vabbr">DTwP-HepB-Hib</div></td>
+          <td><span class="badge b-combo">Combination — 3 types</span>
+            <div class="comp-box" style="margin-top:5px"><div class="comp-label">D &amp; T — Toxoids</div><span class="badge b-toxoid">Toxoid</span><div class="comp-note">No bacteria. Inactivated toxins only.</div></div>
+            <div class="comp-box"><div class="comp-label">wP — whole-cell Pertussis</div><span class="badge b-inact">Killed whole-cell bacteria</span><div class="comp-note"><strong>Contains killed <em>B. pertussis</em>.</strong> "w" = whole-cell.</div></div>
+            <div class="comp-box"><div class="comp-label">HepB — Recombinant subunit</div><span class="badge b-recombo">Recombinant</span></div>
+            <div class="comp-box"><div class="comp-label">Hib — Conjugate subunit</div><span class="badge b-conjugate">Conjugate</span></div>
+          </td>
+          <td>Diphtheria, Tetanus, Pertussis, HepB, Hib disease</td>
+          <td><span class="badge b-liquid">Liquid</span></td><td>IM</td><td>Anterolateral thigh</td><td>0.5 mL</td>
+          <td>3 doses at 6, 10, 14 weeks<div class="cell-note">Min. 4-week interval</div></td>
+          <td><strong>Up to 28 days</strong> if open vial policy met</td>
+          <td><span class="badge b-yes">Yes</span></td><td><span class="badge b-no">No</span></td>
+          <td><span class="badge b-no">Do NOT freeze</span></td><td>+2°C to +8°C</td>
+        </tr>
+        <tr data-cat="infant liquid live">
+          <td><div class="vname">OPV (bOPV)</div><div class="vabbr">Oral Polio Vaccine</div></td>
+          <td><span class="badge b-live">Live attenuated</span><div class="cell-note">Sabin poliovirus types 1 &amp; 3. Replicates in gut. Rare VDPV risk.</div></td>
+          <td>Poliomyelitis (types 1 &amp; 3)</td>
+          <td><span class="badge b-liquid">Liquid (oral drops)</span></td>
+          <td>Oral</td><td>2 drops in mouth</td><td>2 drops (≈0.1 mL)</td>
+          <td>3 doses at 6, 10, 14 weeks</td>
+          <td><strong>Up to 28 days</strong> if policy met. Most heat-sensitive. Check VVM.</td>
+          <td><span class="badge b-yes">Highly sensitive</span></td><td><span class="badge b-no">No</span></td>
+          <td><span class="badge b-yes">Can be frozen</span></td><td>−20°C (long-term);<br>+2°C–+8°C (≤6 mo)</td>
+        </tr>
+        <tr data-cat="infant liquid inact">
+          <td><div class="vname">IPV (Salk)</div><div class="vabbr">Inactivated Polio Vaccine</div></td>
+          <td><span class="badge b-inact">Inactivated (killed whole virus)</span><div class="cell-note">Formaldehyde-killed poliovirus all 3 types. Humoral immunity only.</div></td>
+          <td>Poliomyelitis (all 3 types)</td>
+          <td><span class="badge b-liquid">Liquid</span></td><td>IM or SC</td><td>Anterolateral thigh</td><td>0.5 mL</td>
+          <td>1 dose at 14 weeks<div class="cell-note">Co-given with DPT3/OPV3</div></td>
+          <td><strong>Up to 28 days</strong> if policy met</td>
+          <td><span class="badge b-yes">Yes</span></td><td><span class="badge b-no">No</span></td>
+          <td><span class="badge b-no">Do NOT freeze</span></td><td>+2°C to +8°C</td>
+        </tr>
+        <tr data-cat="infant liquid inact">
+          <td><div class="vname">PCV13</div><div class="vabbr">Pneumococcal Conjugate</div></td>
+          <td><span class="badge b-conjugate">Conjugate subunit</span><div class="cell-note">13 pneumococcal polysaccharides + CRM197 carrier. No bacteria.</div></td>
+          <td>Pneumococcal pneumonia, meningitis, septicemia</td>
+          <td><span class="badge b-liquid">Liquid</span></td><td>IM</td><td>Anterolateral thigh</td><td>0.5 mL</td>
+          <td>3 doses at 6, 10, 14 weeks</td>
+          <td>Without preservative: <strong>end of session</strong>. Check insert.</td>
+          <td><span class="badge b-yes">Yes</span></td><td><span class="badge b-no">No</span></td>
+          <td><span class="badge b-no">Do NOT freeze</span></td><td>+2°C to +8°C</td>
+        </tr>
+        <tr data-cat="infant liquid live">
+          <td><div class="vname">Rotavirus</div><div class="vabbr">RV (Rotarix / RotaTeq)</div></td>
+          <td><span class="badge b-live">Live attenuated</span><div class="cell-note">Weakened rotavirus strains. Oral. Do NOT inject.</div></td>
+          <td>Rotavirus gastroenteritis (severe diarrhea/dehydration)</td>
+          <td><span class="badge b-liquid">Liquid (oral)</span></td><td>Oral</td><td>Oral (into mouth)</td><td>1.5–2 mL</td>
+          <td>Rotarix: 2 doses (6, 10 wks)<br>RotaTeq: 3 doses (6, 10, 14 wks)<div class="cell-note">Must start ≥6 wks; complete by 32 wks</div></td>
+          <td><strong>Single-use vial</strong> — discard after use</td>
+          <td><span class="badge b-yes">Yes</span></td><td><span class="badge b-yes">Yes</span></td>
+          <td><span class="badge b-no">Do NOT freeze</span></td><td>+2°C to +8°C</td>
+        </tr>
+        <tr data-cat="infant freeze live">
+          <td><div class="vname">MMR / MCV</div><div class="vabbr">Measles-Mumps-Rubella</div></td>
+          <td><span class="badge b-live">Live attenuated</span><div class="cell-note">Three attenuated live viral strains (Edmonston, Jeryl Lynn, RA 27/3). Living viruses.</div></td>
+          <td>Measles (tigdas), Mumps (beke), Rubella (German measles)</td>
+          <td><span class="badge b-freeze">Freeze-dried</span><div class="cell-note">Reconstitute with supplied diluent</div></td>
+          <td>SC</td><td>Right outer upper arm</td><td>0.5 mL (reconstituted)</td>
+          <td>MCV1 at 9 months; MMR2 at 12–15 months</td>
+          <td><strong>6 hours</strong> after reconstitution or end of session. Open vial policy does NOT apply.</td>
+          <td><span class="badge b-yes">Yes</span></td><td><span class="badge b-yes">Yes</span></td>
+          <td><span class="badge b-no">Do NOT freeze (reconstituted)</span></td><td>+2°C to +8°C</td>
+        </tr>
+        <tr class="sec-divider"><td colspan="13">Maternal / Women</td></tr>
+        <tr data-cat="women liquid inact">
+          <td><div class="vname">Td / Tdap</div><div class="vabbr">Tetanus-Diphtheria Toxoid</div></td>
+          <td><span class="badge b-toxoid">Toxoid</span> <span class="badge b-inact">+ acellular Pertussis (Tdap)</span>
+            <div class="comp-box" style="margin-top:5px"><div class="comp-label">T &amp; d — Toxoids</div><div class="comp-note">No bacteria. Detoxified tetanospasmin + diphtheria toxin.</div></div>
+            <div class="comp-box"><div class="comp-label">ap (Tdap only) — acellular Pertussis</div><span class="badge b-inact">Inactivated subunit</span><div class="comp-note">Purified proteins only — NOT whole killed bacteria. Less reactogenic than wP.</div></div>
+          </td>
+          <td>Tetanus, Diphtheria; + Pertussis (Tdap)</td>
+          <td><span class="badge b-liquid">Liquid</span></td><td>IM</td><td>Deltoid</td><td>0.5 mL</td>
+          <td>5-dose series (unimmunized): 0, 1, 6, 18, 30 months<div class="cell-note">Fully immunized: Tdap at 27–36 wks each pregnancy</div></td>
+          <td><strong>Up to 28 days</strong> if policy met</td>
+          <td><span class="badge b-yes">Yes</span></td><td><span class="badge b-no">No</span></td>
+          <td><span class="badge b-no">Do NOT freeze — precipitates</span></td><td>+2°C to +8°C</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===== TAB 3: SIDE EFFECTS ===== -->
+<section class="section" id="tab-sideeffects">
+  <div class="section-header">
+    <h2 class="section-title">Side Effects &amp; Adverse Reactions</h2>
+    <p class="section-desc">Click any vaccine to expand its side effect profile. Includes the BCG Koch phenomenon, common reactions, adverse effects, and serious adverse events (AEFI).</p>
+  </div>
+  <div class="info-box info-blue" style="margin-bottom:1.2rem">
+    <span class="info-title">About Adverse Events Following Immunization (AEFI)</span>
+    DOH Administrative Order No. 2021-0005 defines AEFI as any untoward medical occurrence following immunization. Health workers are required to report AEFIs to the DOH-AEFI surveillance system. Common side effects are signs the immune system is responding — they are expected and usually resolve on their own.
+  </div>
+
+  <!-- BCG -->
+  <div class="vax-se-card">
+    <div class="vax-se-header" onclick="toggleSE(this)">
+      <span class="badge b-live" style="flex-shrink:0">Live attenuated</span>
+      <span class="vax-se-name">BCG (Bacillus Calmette-Guérin)</span>
+      <span style="margin-left:auto;font-size:12px;color:var(--text3)">▼</span>
+    </div>
+    <div class="vax-se-body">
+      <div class="koch-box">
+        <strong>Koch Phenomenon (Accelerated Local Reaction)</strong>
+        The Koch phenomenon refers to an <em>accelerated, intensified local reaction</em> at the BCG injection site occurring within 2–4 days of vaccination in a person who is already sensitized to tuberculin — meaning they have had prior TB infection or exposure. Instead of the normal 2-week papule, the injection site rapidly becomes red, indurated, and may ulcerate quickly. This is a delayed-type hypersensitivity reaction. It is NOT the same as a side effect in a normal recipient. In the Philippines, BCG is given at birth before TB exposure can occur, so Koch phenomenon is rare in neonates. If seen in older children given BCG, it may indicate prior TB infection and warrants clinical evaluation. The Koch phenomenon does NOT mean the vaccine caused TB — it means the body already recognized the antigen.
+      </div>
+      <div class="se-grid">
+        <div>
+          <h4 class="se-col" style="color:#7a5000">Common / Expected</h4>
+          <ul class="se-list se-common">
+            <li>Small red, tender papule at injection site (2–3 weeks after)</li>
+            <li>Papule progresses to a small ulcer (&lt;1 cm)</li>
+            <li>Ulcer heals in 2–5 months leaving a small flat scar</li>
+            <li>Mild swelling of ipsilateral axillary lymph nodes (&lt;1.5 cm)</li>
+            <li>Low-grade fever, tiredness</li>
+            <li>Headache, muscle or joint pain</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="se-col" style="color:var(--coral)">Adverse / Uncommon</h4>
+          <ul class="se-list se-adverse">
+            <li>Subcutaneous abscess at injection site (BCG-oma) — often from incorrect SC instead of ID injection</li>
+            <li>Suppurative axillary lymphadenitis (pus in lymph nodes, &gt;1.5 cm, adherent to skin)</li>
+            <li>Keloid scar formation</li>
+            <li>Lupoid reaction at site</li>
+            <li>Non-suppurative lymphadenopathy</li>
+            <li>IRIS in HIV+ infants started on ART</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="se-col" style="color:var(--red)">Serious / Rare</h4>
+          <ul class="se-list se-serious">
+            <li>Disseminated BCG disease (BCG-itis) — only in severely immunocompromised (HIV, SCID). CFR &gt;70% in HIV+ infants.</li>
+            <li>BCG osteomyelitis / osteitis</li>
+            <li>Erythema nodosum</li>
+            <li>Ocular lesions (conjunctivitis, optic neuritis)</li>
+            <li>Tuberculous meningitis (extremely rare)</li>
+            <li>Anaphylaxis (very rare)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="info-box info-amber" style="margin-top:10px">
+        <strong>Nursing action:</strong> The normal papule-to-ulcer-to-scar sequence requires no treatment — advise parents not to apply antiseptics or cover the site. For suppurative lymphadenitis: needle aspiration may be needed. For BCG-oma: monitor; refer if persistent beyond 12 weeks or if abscess enlarges. Report all serious AEFIs to DOH.
+      </div>
+
+      <div style="margin-top:14px;border:1px solid rgba(26,61,107,.25);border-radius:10px;overflow:hidden">
+        <div style="background:#e8eef7;padding:10px 14px;font-size:13px;font-weight:500;color:#1a3d6b;border-bottom:1px solid rgba(26,61,107,.15)">
+          INH (Isoniazid) — When to Use in BCG Complications &amp; TB Prevention
+        </div>
+        <div style="padding:12px 14px;font-size:12px;color:var(--text2);line-height:1.75;display:grid;gap:10px">
+
+          <!-- PRIMARY USE: BCG superficial abscess -->
+          <div style="background:var(--surface2);border-radius:8px;padding:10px 12px">
+            <div style="font-weight:500;font-size:12px;color:var(--accent);margin-bottom:5px">PRIMARY USE — BCG Superficial Abscess (BCG-oma / Injection-site Abscess)</div>
+            <p>INH is the <strong>first-line treatment for BCG injection-site superficial abscess (BCG-oma)</strong> — a local abscess that forms when BCG is accidentally injected subcutaneously (SC) instead of intradermally (ID), or when the local reaction becomes excessive.</p>
+            <ul style="margin:6px 0 0 16px;line-height:1.8">
+              <li><strong>Dose:</strong> INH 10 mg/kg/day orally (maximum 300 mg/day)</li>
+              <li><strong>Duration:</strong> Continue until lesion resolves — median healing time is approximately <strong>3 months</strong>; healing rate ~90% with INH per clinical studies. Give up to 6 months if needed.</li>
+              <li><strong>No drainage needed</strong> in most cases — INH alone is effective for superficial abscess. If abscess fluctuates and is large, needle aspiration (not incision) may be performed to relieve pressure. <strong>Do NOT incise</strong> — incision leads to sinus tract formation and poor healing.</li>
+              <li>Also used for <strong>suppurative axillary lymphadenitis</strong> (BCG lymphadenitis with pus &gt;1.5 cm) — INH ± needle aspiration</li>
+              <li>Give <strong>Pyridoxine (Vitamin B6) 5–10 mg/day</strong> alongside INH to prevent peripheral neuropathy</li>
+            </ul>
+            <div style="margin-top:7px;font-size:11px;color:var(--text3);font-style:italic">Source: Oliveira CR et al. <em>Clinical Management of Localized BCG Adverse Events in Children.</em> PMC5096638. — Isoniazid used in 96/112 patients with BCG-AE; healing in 90.6% with median 3.1 months; AST elevation &lt;3× ULN in 35.5% of children, normalized after stopping. PIDSP IPT Guidelines 2016 (Dr. J. Cadorna-Carlos).</div>
+          </div>
+
+          <!-- OTHER INDICATIONS (brief) -->
+          <div style="background:var(--surface2);border-radius:8px;padding:10px 12px">
+            <div style="font-weight:500;font-size:12px;color:var(--text);margin-bottom:5px">Other Indications for INH in Relation to BCG</div>
+            <div style="display:grid;gap:6px">
+              <div style="padding:6px 10px;background:var(--surface);border-radius:6px;border-left:3px solid var(--accent)">
+                <strong>Newborn of infectious TB mother</strong> (sputum+ or treated &lt;2 wks before delivery) — <strong>Do NOT give BCG.</strong> Give INH 10 mg/kg/day for 6 months. After completion, do TST: if negative → give BCG; if positive → evaluate for active TB.
+              </div>
+              <div style="padding:6px 10px;background:var(--surface);border-radius:6px;border-left:3px solid var(--blue)">
+                <strong>Children &lt;5 yrs, close TB household contact, no active disease</strong> — INH 10 mg/kg/day for 6 months per DOH NTCP. If TST positive → INH only, BCG contraindicated.
+              </div>
+              <div style="padding:6px 10px;background:var(--surface);border-radius:6px;border-left:3px solid var(--purple)">
+                <strong>PLHIV without active TB</strong> — INH preventive therapy regardless of TST. BCG is contraindicated in symptomatic HIV/AIDS (low CD4).
+              </div>
+              <div style="padding:6px 10px;background:var(--surface);border-radius:6px;border-left:3px solid var(--amber)">
+                <strong>Positive TST / Mantoux (≥10 mm; or ≥5 mm in HIV+)</strong> — BCG is contraindicated. INH used to treat latent TB infection (LTBI).
+              </div>
+            </div>
+            <div style="margin-top:7px;font-size:11px;color:var(--text3);font-style:italic">Source: PIDSP IPT Guidelines 2016; WHO Stop TB Strategy — IPT (NCBI NBK310749); DOH-JICA Comprehensive and Unified Policy for TB Control in the Philippines (philhealth.gov.ph); PMC4181157 — Management of newborn of TB mother.</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hepatitis B -->
+  <div class="vax-se-card">
+    <div class="vax-se-header" onclick="toggleSE(this)">
+      <span class="badge b-recombo" style="flex-shrink:0">Recombinant</span>
+      <span class="vax-se-name">Hepatitis B Vaccine (Birth Dose &amp; in Pentavalent)</span>
+      <span style="margin-left:auto;font-size:12px;color:var(--text3)">▼</span>
+    </div>
+    <div class="vax-se-body">
+      <div class="se-grid">
+        <div><h4 class="se-col" style="color:#7a5000">Common / Expected</h4>
+          <ul class="se-list se-common">
+            <li>Pain, redness, swelling at injection site</li>
+            <li>Low-grade fever (especially with pentavalent)</li>
+            <li>Mild irritability, crying</li>
+            <li>Fatigue, headache (older children)</li>
+          </ul>
+        </div>
+        <div><h4 class="se-col" style="color:var(--coral)">Adverse / Uncommon</h4>
+          <ul class="se-list se-adverse">
+            <li>Persistent crying (&gt;3 hours)</li>
+            <li>High fever (&gt;38.5°C)</li>
+            <li>Urticaria (hives)</li>
+          </ul>
+        </div>
+        <div><h4 class="se-col" style="color:var(--red)">Serious / Rare</h4>
+          <ul class="se-list se-serious">
+            <li>Anaphylaxis (rare, within 15–30 min)</li>
+            <li>Hypersensitivity reaction</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pentavalent -->
+  <div class="vax-se-card">
+    <div class="vax-se-header" onclick="toggleSE(this)">
+      <span class="badge b-combo" style="flex-shrink:0">Combination</span>
+      <span class="vax-se-name">Pentavalent Vaccine (DTwP-HepB-Hib)</span>
+      <span style="margin-left:auto;font-size:12px;color:var(--text3)">▼</span>
+    </div>
+    <div class="vax-se-body">
+      <div class="info-box info-amber">The <strong>whole-cell pertussis (wP)</strong> component makes this vaccine more reactogenic than acellular formulations used in other countries. The side effects listed below — especially fever and local pain — are more pronounced with DTwP than with DTaP (acellular). These are expected and not a reason to withhold subsequent doses.
+      </div>
+      <div class="se-grid">
+        <div><h4 class="se-col" style="color:#7a5000">Common / Expected</h4>
+          <ul class="se-list se-common">
+            <li>Pain, redness, induration at injection site (very common)</li>
+            <li>Fever (≥38°C) — common especially after DPT1</li>
+            <li>Irritability, crying, fussiness</li>
+            <li>Drowsiness or restlessness</li>
+            <li>Anorexia (decreased appetite)</li>
+          </ul>
+        </div>
+        <div><h4 class="se-col" style="color:var(--coral)">Adverse / Uncommon</h4>
+          <ul class="se-list se-adverse">
+            <li>High fever (&gt;40°C)</li>
+            <li>Persistent inconsolable crying (&gt;3 hrs)</li>
+            <li>Hypotonic-hyporesponsive episode (HHE) — infant becomes limp, pale, unresponsive; resolves spontaneously; not a contraindication to future doses per DOH</li>
+            <li>Convulsions with fever (febrile seizure)</li>
+            <li>Large local swelling (entire thigh or arm)</li>
+          </ul>
+        </div>
+        <div><h4 class="se-col" style="color:var(--red)">Serious / Rare</h4>
+          <ul class="se-list se-serious">
+            <li>Anaphylaxis</li>
+            <li>Encephalopathy within 7 days (extremely rare — only a contraindication if not attributable to another cause)</li>
+            <li>Brachial neuritis (rare, in older recipients)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OPV -->
+  <div class="vax-se-card">
+    <div class="vax-se-header" onclick="toggleSE(this)">
+      <span class="badge b-live" style="flex-shrink:0">Live attenuated</span>
+      <span class="vax-se-name">OPV — Oral Polio Vaccine (bOPV)</span>
+      <span style="margin-left:auto;font-size:12px;color:var(--text3)">▼</span>
+    </div>
+    <div class="vax-se-body">
+      <div class="se-grid">
+        <div><h4 class="se-col" style="color:#7a5000">Common / Expected</h4>
+          <ul class="se-list se-common">
+            <li>Generally very well tolerated</li>
+            <li>Mild temporary diarrhea</li>
+            <li>Mild fever</li>
+          </ul>
+        </div>
+        <div><h4 class="se-col" style="color:var(--coral)">Adverse / Uncommon</h4>
+          <ul class="se-list se-adverse">
+            <li>Vomiting (vaccine may need to be repeated if child vomits within 10 minutes of dose)</li>
+          </ul>
+        </div>
+        <div><h4 class="se-col" style="color:var(--red)">Serious / Rare</h4>
+          <ul class="se-list se-serious">
+            <li>Vaccine-Associated Paralytic Poliomyelitis (VAPP) — extremely rare (~1 per 2.7 million doses). Risk highest with first dose and in immunocompromised individuals. Reason IPV is given alongside OPV in EPI.</li>
+            <li>Vaccine-Derived Poliovirus (VDPV) — mutation of attenuated strain; can cause outbreaks in under-vaccinated communities</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IPV -->
+  <div class="vax-se-card">
+    <div class="vax-se-header" onclick="toggleSE(this)">
+      <span class="badge b-inact" style="flex-shrink:0">Inactivated</span>
+      <span class="vax-se-name">IPV — Inactivated Polio Vaccine</span>
+      <span style="margin-left:auto;font-size:12px;color:var(--text3)">▼</span>
+    </div>
+    <div class="vax-se-body">
+      <div class="se-grid">
+        <div><h4 class="se-col" style="color:#7a5000">Common / Expected</h4>
+          <ul class="se-list se-common"><li>Pain, redness at injection site</li><li>Mild fever</li><li>Irritability</li></ul>
+        </div>
+        <div><h4 class="se-col" style="color:var(--coral)">Adverse / Uncommon</h4>
+          <ul class="se-list se-adverse"><li>Persistent crying</li><li>Allergic reaction (streptomycin, neomycin, polymyxin B allergy — components of some IPV formulations)</li></ul>
+        </div>
+        <div><h4 class="se-col" style="color:var(--red)">Serious / Rare</h4>
+          <ul class="se-list se-serious"><li>Anaphylaxis (very rare)</li><li>Cannot cause polio — killed virus</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PCV -->
+  <div class="vax-se-card">
+    <div class="vax-se-header" onclick="toggleSE(this)">
+      <span class="badge b-conjugate" style="flex-shrink:0">Conjugate</span>
+      <span class="vax-se-name">PCV13 — Pneumococcal Conjugate Vaccine</span>
+      <span style="margin-left:auto;font-size:12px;color:var(--text3)">▼</span>
+    </div>
+    <div class="vax-se-body">
+      <div class="se-grid">
+        <div><h4 class="se-col" style="color:#7a5000">Common / Expected</h4>
+          <ul class="se-list se-common"><li>Redness, swelling, pain at injection site</li><li>Fever (≥38°C)</li><li>Irritability, decreased appetite</li><li>Drowsiness, disturbed sleep</li></ul>
+        </div>
+        <div><h4 class="se-col" style="color:var(--coral)">Adverse / Uncommon</h4>
+          <ul class="se-list se-adverse"><li>High fever (&gt;39°C)</li><li>Large local injection site reaction</li><li>Febrile seizure</li></ul>
+        </div>
+        <div><h4 class="se-col" style="color:var(--red)">Serious / Rare</h4>
+          <ul class="se-list se-serious"><li>Anaphylaxis</li><li>Hypersensitivity reaction to diphtheria toxoid carrier (CRM197)</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rotavirus -->
+  <div class="vax-se-card">
+    <div class="vax-se-header" onclick="toggleSE(this)">
+      <span class="badge b-live" style="flex-shrink:0">Live attenuated</span>
+      <span class="vax-se-name">Rotavirus Vaccine (Rotarix / RotaTeq)</span>
+      <span style="margin-left:auto;font-size:12px;color:var(--text3)">▼</span>
+    </div>
+    <div class="vax-se-body">
+      <div class="se-grid">
+        <div><h4 class="se-col" style="color:#7a5000">Common / Expected</h4>
+          <ul class="se-list se-common"><li>Mild diarrhea or loose stools</li><li>Vomiting</li><li>Irritability, fussiness</li><li>Mild fever</li></ul>
+        </div>
+        <div><h4 class="se-col" style="color:var(--coral)">Adverse / Uncommon</h4>
+          <ul class="se-list se-adverse"><li>Moderate diarrhea or vomiting</li><li>Flatulence</li></ul>
+        </div>
+        <div><h4 class="se-col" style="color:var(--red)">Serious / Rare</h4>
+          <ul class="se-list se-serious"><li>Intussusception — telescoping of the bowel. Higher risk if first dose given after 15 weeks of age (reason for strict age limit). Symptoms: sudden severe abdominal pain, vomiting, bloody stools. Medical emergency — refer immediately.</li><li>Anaphylaxis</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MMR -->
+  <div class="vax-se-card">
+    <div class="vax-se-header" onclick="toggleSE(this)">
+      <span class="badge b-live" style="flex-shrink:0">Live attenuated</span>
+      <span class="vax-se-name">MMR / MCV — Measles-Mumps-Rubella</span>
+      <span style="margin-left:auto;font-size:12px;color:var(--text3)">▼</span>
+    </div>
+    <div class="vax-se-body">
+      <div class="se-grid">
+        <div><h4 class="se-col" style="color:#7a5000">Common / Expected</h4>
+          <ul class="se-list se-common"><li>Pain, redness at injection site</li><li>Fever (begins 5–12 days after, lasts 1–2 days)</li><li>Mild rash (measles-like, 5–14 days after)</li><li>Mild swelling of glands (neck, jaw)</li><li>Runny nose, mild cough</li></ul>
+        </div>
+        <div><h4 class="se-col" style="color:var(--coral)">Adverse / Uncommon</h4>
+          <ul class="se-list se-adverse"><li>High fever (&gt;39.4°C)</li><li>Parotid (salivary gland) swelling — mumps-like, ~1–2%</li><li>Mild joint pain/stiffness (rubella component, mostly in postpubertal females)</li><li>Thrombocytopenic purpura (low platelets, pinpoint rash) — 1 per 22,000–40,000 doses</li><li>Febrile seizure</li></ul>
+        </div>
+        <div><h4 class="se-col" style="color:var(--red)">Serious / Rare</h4>
+          <ul class="se-list se-serious"><li>Anaphylaxis (rare — check for egg or gelatin allergy)</li><li>Encephalitis (1 per million — rare; wild measles risk far higher)</li><li>Subacute Sclerosing Panencephalitis (SSPE) — never from vaccine, only from wild measles virus</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Td -->
+  <div class="vax-se-card">
+    <div class="vax-se-header" onclick="toggleSE(this)">
+      <span class="badge b-toxoid" style="flex-shrink:0">Toxoid</span>
+      <span class="vax-se-name">Td / Tdap — Tetanus-Diphtheria (+ Pertussis)</span>
+      <span style="margin-left:auto;font-size:12px;color:var(--text3)">▼</span>
+    </div>
+    <div class="vax-se-body">
+      <div class="se-grid">
+        <div><h4 class="se-col" style="color:#7a5000">Common / Expected</h4>
+          <ul class="se-list se-common"><li>Pain, redness, swelling at injection site</li><li>Low-grade fever</li><li>Headache, fatigue, myalgia</li><li>Local induration (hardness at site)</li></ul>
+        </div>
+        <div><h4 class="se-col" style="color:var(--coral)">Adverse / Uncommon</h4>
+          <ul class="se-list se-adverse"><li>Extensive limb swelling after booster doses</li><li>High fever</li><li>Arthus reaction — severe local reaction with repeated booster (large, painful swelling due to immune complex deposition at injection site). More common if too many boosters given.</li></ul>
+        </div>
+        <div><h4 class="se-col" style="color:var(--red)">Serious / Rare</h4>
+          <ul class="se-list se-serious"><li>Anaphylaxis</li><li>Brachial neuritis (rare, after Td booster)</li><li>Guillain-Barré Syndrome (rare association)</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TETANUS TOXOID SCHEDULE AND PROTECTION DURATION -->
+  <div style="margin-top:2rem">
+    <div style="font-family:'DM Serif Display',serif;font-size:1.2rem;color:var(--text);margin-bottom:.4rem">Tetanus Toxoid (TT/Td) — Complete Schedule &amp; Duration of Protection</div>
+    <p style="font-size:12px;color:var(--text2);margin-bottom:1rem">The following schedule applies to women of childbearing age (15–49 years) who are unimmunized. Protection is cumulative — each dose adds more years of coverage. Completing all 5 doses provides <strong>lifelong protection</strong> for the mother and protects her newborn from neonatal tetanus through passive transfer of antibodies across the placenta.</p>
+
+    <div class="info-box info-green" style="margin-bottom:1rem">
+      <span class="info-title">Child Protected at Birth (CPAB) — DOH EPI Indicator</span>
+      A baby is considered <strong>Protected at Birth</strong> against neonatal tetanus when the mother has received at least <strong>TT2</strong> (or has documented previous immunization equivalent to TT2+). The protection passes through the placenta as maternal antibodies (passive immunity) to the newborn. This is tracked in the Philippines as the <strong>CPAB indicator</strong>. The Philippines has historically achieved over 90% CPAB coverage in recent years per DOH-NDHS data.
+    </div>
+
+    <div class="table-wrap" style="margin-bottom:1rem">
+      <table>
+        <thead>
+          <tr>
+            <th style="min-width:60px">Dose</th>
+            <th style="min-width:160px">When to Give</th>
+            <th style="min-width:60px">Route &amp; Dose</th>
+            <th style="min-width:180px">Duration of Protection<br><span style="font-weight:400;font-size:10px">(Mother)</span></th>
+            <th style="min-width:180px">Protection to Baby<br><span style="font-weight:400;font-size:10px">(Neonatal Tetanus Prevention)</span></th>
+            <th>Remarks</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>TT1 / Td1</strong></td>
+            <td>First contact with health service (antenatal visit or as early as possible in pregnancy)</td>
+            <td>0.5 mL IM, deltoid</td>
+            <td style="color:var(--text3);font-style:italic">No significant protection yet</td>
+            <td style="color:var(--text3);font-style:italic">None to baby — 1 dose is insufficient for neonatal protection</td>
+            <td style="font-size:11px">Initiates the immune response. Must be followed by TT2 at least 4 weeks later. Give regardless of trimester.</td>
+          </tr>
+          <tr style="background:var(--surface2)">
+            <td><strong>TT2 / Td2</strong></td>
+            <td>At least 4 weeks (1 month) after TT1; or at a subsequent antenatal visit</td>
+            <td>0.5 mL IM, deltoid</td>
+            <td><strong>3 years</strong> of protection</td>
+            <td><strong>Protects baby in current pregnancy</strong> — provides sufficient antibody transfer if given at least 2 weeks before delivery</td>
+            <td style="font-size:11px">Minimum 2 doses for CPAB. TT2+ coverage is the primary maternal immunization indicator in the Philippines (PhilHealth Maternity Care Package requires at least 2 TT doses).</td>
+          </tr>
+          <tr>
+            <td><strong>TT3 / Td3</strong></td>
+            <td>At least 6 months after TT2 (may be given in a subsequent pregnancy)</td>
+            <td>0.5 mL IM, deltoid</td>
+            <td><strong>5 years</strong> of protection</td>
+            <td>Protects baby in next 5 years of childbearing</td>
+            <td style="font-size:11px">Can be given during any subsequent pregnancy if at least 6 months have elapsed since TT2.</td>
+          </tr>
+          <tr style="background:var(--surface2)">
+            <td><strong>TT4 / Td4</strong></td>
+            <td>At least 1 year after TT3</td>
+            <td>0.5 mL IM, deltoid</td>
+            <td><strong>10 years</strong> of protection</td>
+            <td>Protects baby in next 10 years of childbearing</td>
+            <td style="font-size:11px">Given in a subsequent pregnancy or at any health facility visit. Can be given during pregnancy in any trimester.</td>
+          </tr>
+          <tr>
+            <td><strong>TT5 / Td5</strong></td>
+            <td>At least 1 year after TT4</td>
+            <td>0.5 mL IM, deltoid</td>
+            <td><strong>Lifetime protection</strong></td>
+            <td>Protects all future babies throughout childbearing years</td>
+            <td style="font-size:11px">A woman who has received 5 doses is considered <strong>fully immunized against tetanus</strong>. Booster every 10 years is recommended but not always required after TT5.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem">
+      <div class="card">
+        <div class="card-title">How Tetanus Antibodies Protect the Baby</div>
+        <div class="card-body">When a mother is vaccinated with TT/Td, her body produces <strong>tetanus antitoxin antibodies (IgG)</strong>. These antibodies cross the placenta and enter the fetal bloodstream, giving the newborn <strong>passive immunity</strong> against tetanus for the first months of life — the most vulnerable period for neonatal tetanus (tetanus neonatorum). The antibody transfer is most effective when the mother received her last dose at least <strong>2 weeks before delivery</strong>; antibody levels peak after 4 weeks. If TT is given too close to delivery (&lt;2 weeks), there is insufficient time for adequate antibody transfer.<br><br>The baby also receives <strong>active protection</strong> through the infant DPT/pentavalent series starting at 6 weeks of age, which contains the tetanus toxoid component.
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Special Situations in the Philippines</div>
+        <div class="card-body">
+          <ul style="padding-left:14px;line-height:1.9;font-size:12px;color:var(--text2)">
+            <li><strong>Tdap in pregnancy:</strong> The DOH recommends giving <strong>Tdap (acellular pertussis)</strong> at 27–36 weeks of every pregnancy. This also provides whooping cough (pertussis) antibody transfer to the newborn before the infant's own DPT series begins — critical since pertussis can be fatal in infants under 2 months.</li>
+            <li><strong>Previously immunized women:</strong> Women who received the full childhood DPT series may start at TT3 or Td3 if prior documentation exists. Count all prior TT-containing vaccines (DTP, pentavalent, Td) toward the 5-dose schedule.</li>
+            <li><strong>PhilHealth coverage:</strong> At least 2 doses of Td are part of the PhilHealth Maternity Care Package (MCP) and are reimbursed for all pregnant women.</li>
+            <li><strong>Philippine MNTE Goal:</strong> The DOH has a goal of Maternal and Neonatal Tetanus Elimination (MNTE) — defined as &lt;1 case per 1,000 live births in every district. The Philippines achieved MNTE status; maintaining TT2+ coverage sustains this.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box info-blue">
+      <span class="info-title">Summary: Dose → Duration → Baby Protection</span>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px">
+        <span class="badge" style="background:#fdf0ea;color:#8b3a0f;padding:4px 10px">TT1 → No protection yet</span>
+        <span class="badge" style="background:#e8eef7;color:#1a3d6b;padding:4px 10px">TT2 → 3 years | CPAB ✓</span>
+        <span class="badge" style="background:#e5f4ef;color:#0f5c4a;padding:4px 10px">TT3 → 5 years</span>
+        <span class="badge" style="background:#eeebf8;color:#3d2870;padding:4px 10px">TT4 → 10 years</span>
+        <span class="badge" style="background:#e8f2ec;color:#1a5c3a;padding:4px 10px">TT5 → Lifetime ✓ Fully Immunized</span>
+      </div>
+      <div style="margin-top:8px;font-size:11px;color:var(--text3)">
+        Sources: WHO GHO Indicator Metadata — Tetanus Protection for Neonates (WHO/IVB/GHO); WHO Maternal and Neonatal Tetanus Elimination Strategy (who.int); WHO Position Paper on Tetanus 2017; Measure Evaluation — TT2+ Coverage Indicator; Wikipedia — EPI Philippines (CPAB indicator). DOH Immunization Program — Tetanus Toxoid 2+ (TT2+). doh.gov.ph; dohcalabarzonepi.weebly.com.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TAB 4: COLD CHAIN ===== -->
+<section class="section" id="tab-coldchain">
+  <div class="section-header">
+    <h2 class="section-title">Cold Chain Policy</h2>
+    <p class="section-desc">Philippine DOH cold chain requirements for EPI vaccines based on DOH AO and WHO/FDA guidelines.</p>
+  </div>
+  <div class="info-box info-green">
+    <span class="info-title">Definition (DOH AO No. 2021-0005)</span>
+    The <strong>cold chain</strong> is the system used for keeping and distributing vaccines in good condition. It consists of a series of storage and transport links, all designed to keep vaccines within an acceptable temperature range until they reach the recipient.
+  </div>
+  <div class="card-grid" style="margin-bottom:1.5rem">
+    <div class="card">
+      <div class="card-title">Temperature Monitoring</div>
+      <div class="card-body">
+        Vaccine temperature must be monitored <strong>twice daily</strong> (early morning and afternoon) in all health facilities, then plotted on a temperature monitoring chart to detect any break in the cold chain. A minimum of <strong>two calibrated thermometers</strong> must be used at each facility, recalibrated at least twice a year. Temperature alarm systems should be installed to warn personnel when readings fall outside the accepted range.
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">FEFO Rule — First Expiry, First Out</div>
+      <div class="card-body">
+        The DOH EPI practices a <strong>"First Expiry, First Out" (FEFO)</strong> system to ensure vaccines are used before their expiry date. Vaccines must be properly labeled with expiry dates and arranged so those expiring soonest are at the front of the storage unit. This prevents wastage and ensures no expired vaccines are administered.
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Vaccine Vial Monitor (VVM)</div>
+      <div class="card-body">
+        All EPI vaccines must carry a <strong>Vaccine Vial Monitor (VVM)</strong> — a small color-changing label on the vial that indicates cumulative heat exposure. If the inner square of the VVM is the same color or darker than the outer circle, the vaccine has been exposed to excessive heat and must be <strong>discarded</strong>, regardless of expiry date. Always check VVM before administering — especially for OPV, the most heat-sensitive EPI vaccine.
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Cold Chain Equipment per Level</div>
+      <div class="card-body">
+        Each level of the health system has designated cold chain equipment:
+        <ul style="margin-top:6px;padding-left:16px;font-size:12px;color:var(--text2);line-height:1.8">
+          <li><strong>National / Regional:</strong> Cold rooms, walk-in freezers, refrigerators</li>
+          <li><strong>Province / City:</strong> Freezers, refrigerators, cold boxes</li>
+          <li><strong>Rural Health Unit:</strong> Refrigerator, vaccine carriers, ice packs</li>
+          <li><strong>Barangay / Field:</strong> Vaccine carrier with ice packs, safety collector boxes</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Power Backup &amp; Freeze Watch</div>
+      <div class="card-body">
+        A <strong>generator set and Automatic Voltage Regulator (AVR)</strong> are required for cold chain storage equipment to protect against power interruptions. <strong>Freeze Watch Indicators</strong> must be installed in storage units containing freeze-sensitive vaccines (pentavalent, HepB, IPV, Td) to detect if the temperature dropped below 0°C, which permanently damages these vaccines.
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Transport Guidelines</div>
+      <div class="card-body">
+        When vaccines are moved between facilities, they must be transported using <strong>cold boxes, transport boxes, or vaccine carriers with ice packs</strong> to maintain the required temperature. Freeze-sensitive vaccines (pentavalent, HepB, IPV, Td/Tdap) must be conditioned with room-temperature ice packs (not frozen packs) to prevent freeze damage during transport.
+      </div>
+    </div>
+  </div>
+
+  <h3 style="font-family:'DM Serif Display',serif;font-size:1.1rem;margin-bottom:.8rem">Storage Temperature Quick Reference</h3>
+  <div class="table-wrap">
+    <table class="temp-table">
+      <thead><tr>
+        <th>Vaccine</th><th>Normal Storage Temp.</th><th>Freeze Sensitive?</th><th>Heat Sensitive Level</th><th>Can Be Stored Frozen?</th><th>Special Notes</th>
+      </tr></thead>
+      <tbody>
+        <tr><td><strong>BCG</strong></td><td>+2°C to +8°C</td><td>No (dry powder)<br>Yes (reconstituted)</td><td>High</td><td>Dry powder: Yes (−20°C)<br>Reconstituted: NO</td><td>Protect from light. Discard 6 hrs after reconstitution.</td></tr>
+        <tr><td><strong>Hepatitis B</strong></td><td>+2°C to +8°C</td><td><strong>YES — Do NOT freeze</strong></td><td>Moderate</td><td>Never</td><td>Freezing causes adjuvant to aggregate, losing potency.</td></tr>
+        <tr><td><strong>Pentavalent (DTwP-HepB-Hib)</strong></td><td>+2°C to +8°C</td><td><strong>YES — Do NOT freeze</strong></td><td>Moderate</td><td>Never</td><td>Frozen pentavalent may appear normal but is inert. Use shake test.</td></tr>
+        <tr><td><strong>OPV (bOPV)</strong></td><td>−20°C (long-term)<br>+2°C to +8°C (≤6 months)</td><td>No</td><td><span style="color:var(--red);font-weight:500">Most heat-sensitive EPI vaccine</span></td><td>Yes — can be frozen and thawed multiple times</td><td>Always check VVM. Discard if inner square = or darker than outer ring.</td></tr>
+        <tr><td><strong>IPV (Salk)</strong></td><td>+2°C to +8°C</td><td><strong>YES — Do NOT freeze</strong></td><td>High</td><td>Never</td><td>Discard if frozen. Cannot cause polio.</td></tr>
+        <tr><td><strong>PCV13</strong></td><td>+2°C to +8°C</td><td><strong>YES — Do NOT freeze</strong></td><td>Moderate</td><td>Never</td><td>No preservative formulations: discard at end of session.</td></tr>
+        <tr><td><strong>Rotavirus</strong></td><td>+2°C to +8°C</td><td><strong>YES — Do NOT freeze</strong></td><td>High</td><td>Never</td><td>Protect from light. Single-use vial — discard after use.</td></tr>
+        <tr><td><strong>MMR / MCV</strong></td><td>+2°C to +8°C</td><td>No (dry powder)<br>Yes (reconstituted)</td><td>Very high (reconstituted)</td><td>Dry powder: Yes (−20°C)<br>Reconstituted: NO</td><td>Protect from light. Discard 6 hrs after reconstitution. Open vial policy does NOT apply.</td></tr>
+        <tr><td><strong>Td / Tdap</strong></td><td>+2°C to +8°C</td><td><strong>YES — Do NOT freeze</strong></td><td>Moderate</td><td>Never</td><td>Freezing causes toxoid to precipitate. Discard if frozen.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="info-box info-red" style="margin-top:1.2rem">
+    <span class="info-title">Shake Test for Freeze-Sensitive Vaccines</span>
+    For vaccines that must NOT be frozen (pentavalent, HepB, IPV, Td), use the <strong>shake test</strong> if you suspect the vaccine may have been frozen: Shake the suspect vial and a control vial simultaneously. After 1 minute, compare sedimentation. If the suspect vial shows faster sedimentation (more flocculent precipitate) than the control, it has been frozen and must be discarded. A vaccine that passes the shake test can still be used if VVM is acceptable and expiry is valid.
+  </div>
+</section>
+
+<!-- ===== TAB 5: CONTRAINDICATIONS ===== -->
+<section class="section" id="tab-contraindications">
+  <div class="section-header">
+    <h2 class="section-title">True vs False Contraindications</h2>
+    <p class="section-desc">Per DOH EPI guidelines and the Philippine EPI program — most perceived contraindications are FALSE. Withholding vaccines based on false contraindications leads to missed opportunities for immunization (MOI).</p>
+  </div>
+  <div class="info-box info-amber">
+    <span class="info-title">DOH / WHO Position on Contraindications</span>
+    Per DOH EPI guidelines citing WHO: "There are very few true contraindications and precaution conditions. Vaccine combinations, antibiotics, low-dose steroids, minor infections with low fever (below 38.5°C), diarrhea, malnutrition, kidney or liver disease, heart or lung disease, non-progressive encephalopathy, well-controlled epilepsy, and advanced age are <strong>NOT contraindications</strong> to vaccination." Health workers must not withhold vaccines based on these false beliefs.
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem">
+    <div>
+      <div class="info-box info-red" style="margin-bottom:0">
+        <span class="info-title" style="font-size:14px">TRUE Contraindications</span>
+        These are legitimate — hold or defer the vaccine.
+      </div>
+      <div class="card" style="border-top:3px solid var(--red);border-radius:0 0 12px 12px;margin-top:0">
+        <div class="card-body">
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div>
+              <div style="font-weight:500;font-size:12px;color:var(--text);margin-bottom:3px">1. Anaphylaxis to previous dose or vaccine component</div>
+              <div style="font-size:12px;color:var(--text2)">Severe allergic reaction (anaphylaxis) to a prior dose of the same vaccine or a known component (e.g., neomycin, gelatin, yeast) is a <strong>permanent contraindication</strong>. Do not give that specific vaccine again.</div>
+            </div>
+            <div>
+              <div style="font-weight:500;font-size:12px;color:var(--text);margin-bottom:3px">2. Encephalopathy within 7 days of pertussis vaccination</div>
+              <div style="font-size:12px;color:var(--text2)">Encephalopathy (altered consciousness, seizures) occurring within 7 days of a pertussis-containing vaccine, not attributable to another identifiable cause, is a <strong>permanent contraindication</strong> to further pertussis-containing vaccines. (Td without pertussis can still be given.)</div>
+            </div>
+            <div>
+              <div style="font-weight:500;font-size:12px;color:var(--text);margin-bottom:3px">3. Severe immunocompromise (for live vaccines only)</div>
+              <div style="font-size:12px;color:var(--text2)">Live vaccines (BCG, OPV, MMR, Rotavirus) are contraindicated in children with severe combined immunodeficiency (SCID), symptomatic HIV/AIDS with low CD4 count, or those on high-dose immunosuppressive therapy. Killed/inactivated vaccines are generally safe.</div>
+            </div>
+            <div>
+              <div style="font-weight:500;font-size:12px;color:var(--text);margin-bottom:3px">4. Pregnancy (for live vaccines)</div>
+              <div style="font-size:12px;color:var(--text2)">BCG, OPV, MMR, and Rotavirus should not be given during pregnancy due to theoretical risk to the fetus. However, Td, Tdap, IPV, HepB, and PCV are safe in pregnancy. Tdap is specifically <em>recommended</em> during pregnancy (27–36 weeks AOG).</div>
+            </div>
+            <div>
+              <div style="font-weight:500;font-size:12px;color:var(--text);margin-bottom:3px">5. Intussusception history (Rotavirus)</div>
+              <div style="font-size:12px;color:var(--text2)">A history of intussusception or intestinal malformation that may predispose to intussusception is a contraindication to rotavirus vaccine.</div>
+            </div>
+            <div>
+              <div style="font-weight:500;font-size:12px;color:var(--text);margin-bottom:3px">6. Reactive tuberculin skin test (BCG)</div>
+              <div style="font-size:12px;color:var(--text2)">A positive Mantoux / tuberculin skin test is a contraindication to BCG vaccination — it indicates prior sensitization and risk of severe Koch-type local reaction. It does NOT indicate immunity; it indicates exposure or prior infection.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="info-box info-green" style="margin-bottom:0">
+        <span class="info-title" style="font-size:14px">FALSE Contraindications (Common Myths)</span>
+        These are NOT reasons to withhold vaccines. Proceed with immunization.
+      </div>
+      <div class="card" style="border-top:3px solid var(--accent);border-radius:0 0 12px 12px;margin-top:0">
+        <div class="card-body">
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--text2)">
+            <div style="display:flex;gap:8px"><span style="color:var(--accent);font-size:14px;line-height:1.2">✓</span><div><strong style="color:var(--text)">Minor illness with low fever (&lt;38.5°C)</strong> — Vaccinate. Mild cough, colds, runny nose, or low-grade fever are NOT contraindications. It is safe to vaccinate a sick child with a minor illness.</div></div>
+            <div style="display:flex;gap:8px"><span style="color:var(--accent);font-size:14px;line-height:1.2">✓</span><div><strong style="color:var(--text)">Diarrhea</strong> — Vaccinate (except OPV — repeat the OPV dose if child has severe diarrhea, as it may impair gut immunity).</div></div>
+            <div style="display:flex;gap:8px"><span style="color:var(--accent);font-size:14px;line-height:1.2">✓</span><div><strong style="color:var(--text)">Malnutrition</strong> — Vaccinate. Malnourished children are actually at higher risk of vaccine-preventable diseases and urgently need immunization.</div></div>
+            <div style="display:flex;gap:8px"><span style="color:var(--accent);font-size:14px;line-height:1.2">✓</span><div><strong style="color:var(--text)">Currently on antibiotics</strong> — Vaccinate. Antibiotic therapy is not a contraindication to any EPI vaccine.</div></div>
+            <div style="display:flex;gap:8px"><span style="color:var(--accent);font-size:14px;line-height:1.2">✓</span><div><strong style="color:var(--text)">Low-dose steroids (&lt;20 mg/day)</strong> — Vaccinate. High-dose or systemic immunosuppressive steroids are a precaution for live vaccines, but low-dose topical/inhaled steroids are NOT.</div></div>
+            <div style="display:flex;gap:8px"><span style="color:var(--accent);font-size:14px;line-height:1.2">✓</span><div><strong style="color:var(--text)">Premature birth</strong> — Vaccinate according to chronological age, not corrected age. BCG can be given at birth even to premature infants who are clinically stable.</div></div>
+            <div style="display:flex;gap:8px"><span style="color:var(--accent);font-size:14px;line-height:1.2">✓</span><div><strong style="color:var(--text)">Breastfeeding</strong> — Vaccinate. Breastfeeding is not a contraindication to any EPI vaccine. OPV can be given to breastfed infants.</div></div>
+            <div style="display:flex;gap:8px"><span style="color:var(--accent);font-size:14px;line-height:1.2">✓</span><div><strong style="color:var(--text)">Previous side effects (mild)</strong> — Vaccinate. Mild fever, pain, or redness after a previous dose is not a contraindication to subsequent doses.</div></div>
+            <div style="display:flex;gap:8px"><span style="color:var(--accent);font-size:14px;line-height:1.2">✓</span><div><strong style="color:var(--text)">Chronic conditions (heart disease, kidney disease, liver disease, stable epilepsy)</strong> — Vaccinate. These are NOT contraindications per DOH and WHO.</div></div>
+            <div style="display:flex;gap:8px"><span style="color:var(--accent);font-size:14px;line-height:1.2">✓</span><div><strong style="color:var(--text)">Already received a dose of the same vaccine today at another site</strong> — Multiple vaccines can be given in the same visit at different anatomical sites.</div></div>
+            <div style="display:flex;gap:8px"><span style="color:var(--accent);font-size:14px;line-height:1.2">✓</span><div><strong style="color:var(--text)">HepB and Td during pregnancy</strong> — Safe and recommended. Per DOH: HepB and Td can be given in any trimester of pregnancy.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="border-left:3px solid var(--blue);border-radius:0 12px 12px 0">
+    <div class="card-title">Hypotonic-Hyporesponsive Episode (HHE) After Pentavalent</div>
+    <div class="card-body">HHE is a recognized adverse event after pertussis-containing vaccines — the infant becomes suddenly limp (hypotonic), pale or cyanotic, and unresponsive or poorly responsive. It is alarming but <strong>self-limiting and resolves completely</strong>. Per DOH EPI and WHO guidelines, a prior HHE is <strong>NOT a contraindication</strong> to subsequent doses of pentavalent. Continue the vaccination series.</div>
+  </div>
+</section>
+
+<!-- ===== TAB 6: FIC vs CIC ===== -->
+<section class="section" id="tab-fic-cic">
+  <div class="section-header">
+    <h2 class="section-title">Fully Immunized Child (FIC) vs Completely Immunized Child (CIC)</h2>
+    <p class="section-desc">Two distinct DOH EPI classifications used to measure immunization coverage in the Philippines.</p>
+  </div>
+  <div class="compare-grid" style="margin-bottom:1.5rem">
+    <div class="compare-card fic">
+      <div class="compare-title" style="color:var(--accent)">Fully Immunized Child (FIC)</div>
+      <div class="compare-sub">Core DOH EPI indicator — measured before the child's 1st birthday</div>
+      <div class="compare-body">
+        A child is classified as <strong>Fully Immunized</strong> if they have received all of the following vaccines <strong>before 12 months of age</strong>:
+        <ul class="vax-checklist">
+          <li>BCG — 1 dose</li>
+          <li>DPT1 (Pentavalent dose 1)</li>
+          <li>DPT2 (Pentavalent dose 2)</li>
+          <li>DPT3 (Pentavalent dose 3)</li>
+          <li>OPV1</li>
+          <li>OPV2</li>
+          <li>OPV3</li>
+          <li>HepB1 (birth dose)</li>
+          <li>HepB2 (in pentavalent dose 1)</li>
+          <li>HepB3 (in pentavalent dose 2 or 3)</li>
+          <li>Measles / MCV1 (at 9 months)</li>
+        </ul>
+        <div style="margin-top:10px;padding:8px 10px;background:var(--accent-light);border-radius:8px;font-size:11px;color:#0f3d26">
+          <strong>DOH Target:</strong> At least 90% FIC coverage in all provinces and cities. FIC is the primary immunization coverage indicator used in the Philippine EPI monitoring system.
+        </div>
+      </div>
+    </div>
+    <div class="compare-card cic">
+      <div class="compare-title" style="color:var(--blue)">Completely Immunized Child (CIC)</div>
+      <div class="compare-sub">Broader standard — measured up to 23 months of age</div>
+      <div class="compare-body">
+        A child is classified as <strong>Completely Immunized</strong> when they have received all FIC vaccines <strong>PLUS</strong> additional vaccines given after 12 months, before 24 months of age:
+        <ul class="vax-checklist">
+          <li>All FIC vaccines (as listed above)</li>
+          <li>MMR / MCV2 (at 12–15 months)</li>
+          <li>IPV (Inactivated Polio Vaccine at 14 weeks — included in complete schedule)</li>
+          <li>PCV13 — all 3 doses completed</li>
+          <li>Rotavirus — full series completed</li>
+        </ul>
+        <div style="margin-top:10px;padding:8px 10px;background:var(--blue-light);border-radius:8px;font-size:11px;color:#0f2545">
+          <strong>Key difference:</strong> CIC is a more comprehensive and higher standard of protection. A child can be FIC (received all vaccines before age 1) but NOT yet CIC (still needs MMR2 at 12–15 months). The CIC standard ensures protection against all vaccine-preventable diseases covered by the current EPI schedule.
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Summary Comparison</div>
+    <div class="card-body">
+      <table style="width:100%;font-size:12px;border-collapse:collapse;min-width:0">
+        <thead><tr style="background:var(--surface2)">
+          <th style="padding:8px;border:1px solid var(--border);text-align:left">Criteria</th>
+          <th style="padding:8px;border:1px solid var(--border);text-align:left;color:var(--accent)">FIC</th>
+          <th style="padding:8px;border:1px solid var(--border);text-align:left;color:var(--blue)">CIC</th>
+        </tr></thead>
+        <tbody>
+          <tr><td style="padding:8px;border:1px solid var(--border)">Age cutoff</td><td style="padding:8px;border:1px solid var(--border)">Before 12 months</td><td style="padding:8px;border:1px solid var(--border)">Before 24 months</td></tr>
+          <tr style="background:var(--surface2)"><td style="padding:8px;border:1px solid var(--border)">Vaccines required</td><td style="padding:8px;border:1px solid var(--border)">BCG, HepB ×3, DPT ×3, OPV ×3, Measles</td><td style="padding:8px;border:1px solid var(--border)">All FIC + IPV, PCV ×3, Rotavirus, MMR2</td></tr>
+          <tr><td style="padding:8px;border:1px solid var(--border)">Primary use</td><td style="padding:8px;border:1px solid var(--border)">Main DOH EPI monitoring indicator</td><td style="padding:8px;border:1px solid var(--border)">Comprehensive immunization standard</td></tr>
+          <tr style="background:var(--surface2)"><td style="padding:8px;border:1px solid var(--border)">DOH coverage target</td><td style="padding:8px;border:1px solid var(--border)">≥90% in all provinces and cities</td><td style="padding:8px;border:1px solid var(--border)">Highest possible coverage</td></tr>
+          <tr><td style="padding:8px;border:1px solid var(--border)">Wednesday immunization day</td><td colspan="2" style="padding:8px;border:1px solid var(--border)">Every Wednesday is designated immunization day nationwide; monthly in barangay health stations; quarterly in remote areas</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TAB 7: NEW VACCINES ===== -->
+<section class="section" id="tab-newvax">
+  <div class="section-header">
+    <h2 class="section-title">New &amp; Recently Added Vaccines</h2>
+    <p class="section-desc">Vaccines added to or mandated under the Philippine EPI beyond the original 1976 six-disease program.</p>
+  </div>
+  <div class="info-box info-green">
+    <span class="info-title">Original 1976 EPI Vaccines (PD 996)</span>
+    When the EPI was established in 1976, six diseases were targeted: Tuberculosis (BCG), Poliomyelitis (OPV), Diphtheria, Tetanus, Pertussis (DPT), and Measles. Hepatitis B was added in 1992 via RA 7846. The program has continued to expand since then.
+  </div>
+
+  <div class="new-vax-card">
+    <div class="new-vax-header">
+      <span class="new-vax-badge">Added 2012</span>
+      <div><div class="new-vax-title">Rotavirus Vaccine (RV)</div><div class="new-vax-sub">Rotarix (2-dose) or RotaTeq (3-dose)</div></div>
+    </div>
+    <div style="font-size:12px;color:var(--text2);line-height:1.7;margin-bottom:10px">Introduced to the Philippine NIP in 2012, rotavirus vaccine protects against severe watery diarrhea and dehydration caused by rotavirus — the leading cause of severe gastroenteritis and diarrhea-related deaths in children under 5 in the Philippines. Rotavirus accounts for approximately 20–40% of severe diarrhea hospitalizations in Filipino children. The vaccine is oral, live attenuated, and given starting at 6 weeks of age.</div>
+    <div class="new-vax-grid">
+      <div class="new-vax-field"><div class="nvf-label">Vaccine type</div><div class="nvf-value">Live attenuated (oral)</div></div>
+      <div class="new-vax-field"><div class="nvf-label">Route</div><div class="nvf-value">Oral (into mouth)</div></div>
+      <div class="new-vax-field"><div class="nvf-label">Schedule (Rotarix)</div><div class="nvf-value">2 doses: 6 weeks, 10 weeks</div></div>
+      <div class="new-vax-field"><div class="nvf-label">Schedule (RotaTeq)</div><div class="nvf-value">3 doses: 6, 10, 14 weeks</div></div>
+      <div class="new-vax-field"><div class="nvf-label">Age limit</div><div class="nvf-value">Start ≥6 wks; complete by 32 wks</div></div>
+      <div class="new-vax-field"><div class="nvf-label">Storage</div><div class="nvf-value">+2°C to +8°C. Do NOT freeze.</div></div>
+      <div class="new-vax-field"><div class="nvf-label">Key warning</div><div class="nvf-value">Must start before 15 weeks — intussusception risk increases if started late</div></div>
+      <div class="new-vax-field"><div class="nvf-label">Funding (2012)</div><div class="nvf-value">PhP 1.6 billion allocated (with PCV)</div></div>
+    </div>
+  </div>
+
+  <div class="new-vax-card">
+    <div class="new-vax-header">
+      <span class="new-vax-badge">Added 2014</span>
+      <div><div class="new-vax-title">Pneumococcal Conjugate Vaccine (PCV13)</div><div class="new-vax-sub">Prevenar 13 — Conjugate subunit vaccine</div></div>
+    </div>
+    <div style="font-size:12px;color:var(--text2);line-height:1.7;margin-bottom:10px">Added to the routine EPI schedule in 2014. PCV13 protects against 13 strains of <em>Streptococcus pneumoniae</em>, which causes pneumococcal pneumonia, meningitis, and bacteremia. Pneumonia is the leading cause of death in Filipino children under 5. Given as 3 doses at 6, 10, and 14 weeks alongside pentavalent and OPV.</div>
+    <div class="new-vax-grid">
+      <div class="new-vax-field"><div class="nvf-label">Vaccine type</div><div class="nvf-value">Conjugate subunit (CRM197 carrier)</div></div>
+      <div class="new-vax-field"><div class="nvf-label">Route</div><div class="nvf-value">IM — anterolateral thigh</div></div>
+      <div class="new-vax-field"><div class="nvf-label">Schedule</div><div class="nvf-value">3 doses: 6, 10, 14 weeks</div></div>
+      <div class="new-vax-field"><div class="nvf-label">Dose</div><div class="nvf-value">0.5 mL</div></div>
+      <div class="new-vax-field"><div class="nvf-label">Storage</div><div class="nvf-value">+2°C to +8°C. Do NOT freeze.</div></div>
+      <div class="new-vax-field"><div class="nvf-label">Discard</div><div class="nvf-value">End of session (no preservative)</div></div>
+    </div>
+  </div>
+
+  <div class="new-vax-card">
+    <div class="new-vax-header">
+      <span class="new-vax-badge">Added EPI</span>
+      <div><div class="new-vax-title">Inactivated Polio Vaccine (IPV)</div><div class="new-vax-sub">Salk vaccine — given alongside OPV</div></div>
+    </div>
+    <div style="font-size:12px;color:var(--text2);line-height:1.7;margin-bottom:10px">IPV was introduced to the Philippine EPI schedule to complement OPV. Because OPV (live attenuated) carries an extremely rare risk of Vaccine-Associated Paralytic Poliomyelitis (VAPP), the combined use of OPV + IPV provides both gut mucosal immunity (from OPV) and systemic antibody protection (from IPV), maximizing polio protection while the Philippines works toward polio eradication. Given as 1 dose at 14 weeks alongside DPT3 and OPV3.</div>
+    <div class="new-vax-grid">
+      <div class="new-vax-field"><div class="nvf-label">Vaccine type</div><div class="nvf-value">Inactivated (killed whole virus)</div></div>
+      <div class="new-vax-field"><div class="nvf-label">Route</div><div class="nvf-value">IM or SC</div></div>
+      <div class="new-vax-field"><div class="nvf-label">Schedule</div><div class="nvf-value">1 dose at 14 weeks (co-given DPT3/OPV3)</div></div>
+      <div class="new-vax-field"><div class="nvf-label">Dose</div><div class="nvf-value">0.5 mL</div></div>
+      <div class="new-vax-field"><div class="nvf-label">Storage</div><div class="nvf-value">+2°C to +8°C. Do NOT freeze.</div></div>
+    </div>
+  </div>
+
+  <div class="new-vax-card">
+    <div class="new-vax-header">
+      <span class="new-vax-badge" style="background:var(--blue)">RA 10152 Mandated</span>
+      <div><div class="new-vax-title">Hepatitis B — Full 4-Dose Schedule</div><div class="new-vax-sub">Birth dose + 3 doses in pentavalent</div></div>
+    </div>
+    <div style="font-size:12px;color:var(--text2);line-height:1.7">HepB was first added in 1992 under RA 7846 (compulsory HepB for children below 8 years old, amending PD 996). RA 10152 (2011) formally included it in the mandatory schedule. The current DOH protocol includes 4 total HepB doses: the monovalent birth dose within 12 hours of delivery, plus 3 additional doses via the pentavalent vaccine at 6, 10, and 14 weeks. The birth dose is critical for prevention of perinatal (mother-to-child) transmission of Hepatitis B, which is the primary route of chronic infection in the Philippines.</div>
+  </div>
+
+  <div class="info-box info-blue" style="margin-top:1rem">
+    <span class="info-title">Vaccines Under Discussion / Pilot Programs</span>
+    The following vaccines are part of the PIDSP/PPS recommended childhood schedule but are not yet universally mandated under the free DOH-NIP for all children as of 2024: <strong>HPV vaccine</strong> (school-based immunization for Grade 4 girls, ongoing DOH program), <strong>Influenza vaccine</strong> (recommended annually from 6 months), <strong>Japanese Encephalitis vaccine</strong> (recommended in high-risk provinces), <strong>Varicella (chickenpox)</strong>, and <strong>Typhoid</strong>. Check DOH Circular and PIDSP annual schedule updates for the latest mandated additions.
+  </div>
+</section>
+
+<!-- ===== TAB 8: LAWS ===== -->
+<section class="section" id="tab-laws">
+  <div class="section-header">
+    <h2 class="section-title">Laws, Presidential Proclamations &amp; Regulatory Policies</h2>
+    <p class="section-desc">Philippine legal framework governing the Expanded Program on Immunization — from original decree to current universal health care law.</p>
+  </div>
+
+  <div class="law-card">
+    <div class="law-header">
+      <div class="law-badge" style="background:#fdf0ea;color:#8b3a0f">PD 996<br>1976</div>
+      <div>
+        <div class="law-title">Presidential Decree No. 996 — The Original EPI Law</div>
+        <div class="law-year">Signed by President Ferdinand E. Marcos | September 16, 1976</div>
+      </div>
+    </div>
+    <div class="law-body">Established the <strong>Expanded Program on Immunization (EPI)</strong> in the Philippines, mandating compulsory basic immunization for infants and children below 8 years of age. This was the foundational law that initiated free government vaccination. The original six diseases covered were: Tuberculosis, Poliomyelitis, Diphtheria, Tetanus, Pertussis, and Measles. PD 996 created the national framework for cold chain infrastructure and barangay-level immunization delivery that still exists today. It was later repealed and superseded by RA 10152 in 2011.</div>
+  </div>
+
+  <div class="law-card">
+    <div class="law-header">
+      <div class="law-badge" style="background:#eeebf8;color:#3d2870">RA 7846<br>1994</div>
+      <div>
+        <div class="law-title">Republic Act No. 7846 — Compulsory Hepatitis B Immunization Act</div>
+        <div class="law-year">Signed by President Fidel V. Ramos | 1994</div>
+      </div>
+    </div>
+    <div class="law-body">Required <strong>compulsory immunization against Hepatitis B</strong> for infants and children below 8 years old, amending PD 996. This was the first major expansion of the original EPI beyond the six initial diseases, adding HepB to the national immunization schedule in response to the high prevalence of Hepatitis B infection in the Philippines. Paved the way for additional vaccine additions to follow.</div>
+  </div>
+
+  <div class="law-card">
+    <div class="law-header">
+      <div class="law-badge" style="background:#e8f2ec;color:#1a5c3a">RA 10152<br>2011</div>
+      <div>
+        <div class="law-title">Republic Act No. 10152 — Mandatory Infants and Children Health Immunization Act of 2011</div>
+        <div class="law-year">Signed by President Benigno S. Aquino III | June 21, 2011</div>
+      </div>
+    </div>
+    <div class="law-body">The current primary EPI law of the Philippines. <strong>Repealed and replaced PD 996.</strong> Declared it state policy to adopt a "comprehensive, mandatory and sustainable immunization program for vaccine-preventable diseases for all infants and children." Key provisions:
+      <ul style="margin-top:8px;padding-left:16px;font-size:12px;color:var(--text2);line-height:1.8">
+        <li>Mandates free basic immunization for all infants and children under 5</li>
+        <li>Covers: BCG, DPT (Diphtheria, Pertussis, Tetanus), OPV (Polio), MMR (Measles, Mumps, Rubella), HepB, Haemophilus influenzae type b (Hib), and other vaccines as determined by the Secretary of Health</li>
+        <li>Grants the Secretary of Health authority to add new vaccines to the mandatory schedule</li>
+        <li>Mandates that PhilHealth include basic immunization in its benefit package</li>
+        <li>Requires the DOH to issue Implementing Rules and Regulations within 90 days</li>
+        <li>Penalties are imposed on healthcare establishments that refuse to provide free immunization</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="law-card">
+    <div class="law-header">
+      <div class="law-badge" style="background:#e8eef7;color:#1a3d6b">RA 11223<br>2019</div>
+      <div>
+        <div class="law-title">Republic Act No. 11223 — Universal Health Care Act</div>
+        <div class="law-year">Signed by President Rodrigo R. Duterte | February 20, 2019</div>
+      </div>
+    </div>
+    <div class="law-body">While not exclusively an immunization law, RA 11223 strengthened the mandatory immunization framework by <strong>automatically enrolling all Filipinos in the National Health Insurance Program (PhilHealth)</strong> and mandating that essential health services — including immunization — be provided free at the point of service in government health facilities. This reinforced RA 10152's mandate that basic immunization must be included in the PhilHealth benefit package and accessible to all Filipino citizens regardless of socioeconomic status.</div>
+  </div>
+
+  <div class="law-card">
+    <div class="law-header">
+      <div class="law-badge" style="background:#fff8e6;color:#7a5000">DOH AO<br>2021-0005</div>
+      <div>
+        <div class="law-title">DOH Administrative Order No. 2021-0005 — COVID-19 Immunization Guidelines</div>
+        <div class="law-year">Department of Health | 2021</div>
+      </div>
+    </div>
+    <div class="law-body">Issued to provide guidance on immunization safety and AEFI (Adverse Events Following Immunization) surveillance, cold chain management, and safety monitoring for COVID-19 vaccines under the Inter-agency Task Force. Contains the official DOH definition of the cold chain and established the active AEFI surveillance system applicable to all EPI vaccines. Defined protocols for AEFI reporting, investigation, and response.</div>
+  </div>
+
+  <div class="law-card">
+    <div class="law-header">
+      <div class="law-badge" style="background:var(--accent-light);color:var(--accent)">PROC. 6<br>1986</div>
+      <div>
+        <div class="law-title">Proclamation No. 6, s. 1986 — Universal Child Immunization Goal</div>
+        <div class="law-year">Signed by President Corazon C. Aquino | April 3, 1986</div>
+      </div>
+    </div>
+    <div class="law-body"><em>"Implementing a United Nations Goal on Universal Child Immunization by 1990."</em> Proclamation No. 6 directed the Philippine government to support the international goal of Universal Child Immunization (UCI) by 1990 as adopted by the UN General Assembly in 1985, on the recommendation of WHO and UNICEF. This was a landmark commitment — it established the <strong>90% Fully Immunized Child (FIC) coverage target</strong> for all provinces and cities that remains the national EPI standard today. President Aquino directed all government agencies to mobilize resources for immunization campaigns. This proclamation transformed EPI from a passive health service into an active national campaign, and established <strong>Wednesday as the national immunization day</strong> in all health facilities across the country.
+      <div style="margin-top:8px;padding:8px 10px;background:var(--accent-light);border-radius:6px;font-size:11px;color:#0f3d26">
+        <strong>Note on "Proclamation No. 1066":</strong> Some Philippine nursing textbooks and review materials cite "Proclamation No. 1066" in reference to Wednesday Immunization Day or the universal child immunization goal. Based on the Official Gazette of the Republic of the Philippines, the correct and verified proclamation is <strong>Proclamation No. 6, s. 1986</strong>, signed by President Corazon Aquino. A proclamation specifically numbered "1066" related to EPI could not be verified from official government sources (lawphil.net, officialgazette.gov.ph, pcw.gov.ph). Nursing students should verify with their school's reference source, but cite Proclamation No. 6 (1986) when referring to the UCI commitment.
+      </div>
+      <div style="margin-top:6px;font-size:11px;color:var(--text3)">Source: Proclamation No. 6, s. 1986. Official Gazette of the Republic of the Philippines. <a href="https://www.officialgazette.gov.ph/1986/04/03/proclamation-no-6-s-1986/" target="_blank" style="color:var(--accent)">officialgazette.gov.ph</a></div>
+    </div>
+  </div>
+
+  <div class="law-card">
+    <div class="law-header">
+      <div class="law-badge" style="background:#fdf3e3;color:#7a4a0a">PROC. 46<br>1992</div>
+      <div>
+        <div class="law-title">Proclamation No. 46, s. 1992 — Philippine Poliomyelitis Eradication Project</div>
+        <div class="law-year">Signed by President Fidel V. Ramos | September 16, 1992</div>
+      </div>
+    </div>
+    <div class="law-body"><em>"Reaffirming the Commitment to the Universal Child and Mother Immunization Goal by Launching the Polio Eradication Project."</em> Proclamation No. 46 built upon Aquino's Proclamation No. 6 by specifically launching the <strong>Philippine Poliomyelitis Eradication Project</strong>, aimed at achieving the sustained Universal Child and Mother Immunization (UCMI) goal and eradicating wild poliovirus from the Philippine environment. Key provisions:
+      <ul style="margin-top:8px;padding-left:16px;font-size:12px;color:var(--text2);line-height:1.8">
+        <li>Reaffirmed the Philippines' commitment to UCMI, noting that the Philippines attained UCI in 1989 with 86% FIC coverage nationwide in 1991</li>
+        <li>Designated the <strong>Department of Health (DOH)</strong> as lead agency for the Philippine Polio Eradication Project</li>
+        <li>Set the target of eliminating wild poliovirus from the Philippine environment <strong>by 1995</strong></li>
+        <li>Directed all government and non-government agencies to cooperate with DOH in reaching this goal</li>
+        <li>Supported the Western Pacific Regional WHO commitment to regional polio eradication by the year 2000</li>
+        <li>Called on every Filipino citizen to join the effort, framing immunization as a national and civic responsibility</li>
+      </ul>
+      <div style="margin-top:8px;padding:8px 10px;background:#fdf3e3;border-radius:6px;font-size:11px;color:#7a4a0a">
+        <strong>Outcome:</strong> The Philippines was certified <strong>polio-free in 2000</strong>. However, a limited vaccine-derived poliovirus (VDPV type 2) outbreak occurred in Mindanao in 2019, prompting the Sabayang Patak Kontra Polio (SPKP) mass vaccination campaign. The Philippines maintains OPV + IPV in the EPI schedule to sustain polio-free status.
+      </div>
+      <div style="margin-top:6px;font-size:11px;color:var(--text3)">Source: Proclamation No. 46, s. 1992. Official Gazette. <a href="https://mirror.officialgazette.gov.ph/1992/09/16/proclamation-no-46-s-1992/" target="_blank" style="color:var(--accent)">mirror.officialgazette.gov.ph</a>; Philippine Commission on Women. <a href="https://pcw.gov.ph/proclamation-no-46-launching-of-the-polio-eradication-project/" target="_blank" style="color:var(--accent)">pcw.gov.ph</a></div>
+    </div>
+  </div>
+
+  <div class="law-card">
+    <div class="law-header">
+      <div class="law-badge" style="background:var(--blue-light);color:var(--blue)">PROC. 147<br>1993</div>
+      <div>
+        <div class="law-title">Proclamation No. 147, s. 1993 — National Immunization Days (NIDs)</div>
+        <div class="law-year">Signed by President Fidel V. Ramos | March 3, 1993</div>
+      </div>
+    </div>
+    <div class="law-body">Declared specific dates as <strong>National Immunization Days (NIDs)</strong> — April 21 and May 19, 1993, and every third Wednesday of January and February for the next two years — as part of the National Immunization Day initiative for mass OPV campaigns. This proclamation reinforced the Wednesday immunization day tradition and formalized mass immunization campaigns as a government strategy. NIDs were initially focused on polio eradication through oral polio vaccine mass campaigns to reach children who had missed routine immunization. The Philippines was the first country in the Western Pacific region to conduct NIDs with OPV.
+      <div style="margin-top:6px;font-size:11px;color:var(--text3)">Source: Proclamation No. 147, s. 1993. <a href="https://www.officialgazette.gov.ph/1993/03/03/proclamation-no-147-s-1993/" target="_blank" style="color:var(--accent)">officialgazette.gov.ph</a>; CDC MMWR. <em>National Immunization Days and Status of Poliomyelitis Eradication — Philippines, 1993.</em> <a href="https://www.cdc.gov/mmwr/preview/mmwrhtml/00023565.htm" target="_blank" style="color:var(--accent)">cdc.gov</a></div>
+    </div>
+  </div>
+
+  <div class="law-card">
+    <div class="law-header">
+      <div class="law-badge" style="background:var(--gray-light);color:var(--gray)">AO 39<br>2003</div>
+      <div>
+        <div class="law-title">DOH Administrative Order No. 39, s. 2003 — Nationwide EPI Implementation</div>
+        <div class="law-year">Department of Health | April 21, 2003</div>
+      </div>
+    </div>
+    <div class="law-body">Guided the <strong>nationwide implementation of the Expanded Program on Immunization</strong>, updating and standardizing EPI protocols, cold chain management, immunization schedules, and the Reaching Every Barangay (REB) strategy across all local government units. This administrative order served as the operational framework for EPI delivery after decentralization under the Local Government Code of 1991, ensuring continuity of national immunization standards at the LGU level.
+      <div style="margin-top:6px;font-size:11px;color:var(--text3)">Source: DOH AO No. 39, s. 2003, cited in: Studocu — Expanded Immunization Program Brief Description (University of St. La Salle); dohcalabarzonepi.weebly.com.</div>
+    </div>
+  </div>
+
+  <div class="info-box info-blue" style="margin-top:1rem">
+    <span class="info-title">Reaching Every Barangay (REB) Strategy</span>
+    Introduced in 2004 as the Philippine adaptation of the WHO-UNICEF Reaching Every District (RED) strategy. REB aims to improve immunization access and reduce dropouts through five components: (1) data analysis for action, (2) re-establish outreach services, (3) strengthen community-health facility links, (4) supportive supervision, and (5) maximizing resources. This strategy guides how health workers deliver EPI services at the community and barangay level.
+  </div>
+  <div class="info-box info-amber" style="margin-top:0.8rem">
+    <span class="info-title">Constitutional Basis — Article II, Section 15, 1987 Philippine Constitution</span>
+    "The State shall protect and promote the right to health of the people and instill health consciousness among them." This provision of the 1987 Philippine Constitution is the supreme legal foundation for all health laws including the EPI. All immunization legislation — PD 996, RA 7846, RA 10152, RA 11223 — draws its mandate from this constitutional provision.
+    <div style="margin-top:6px;font-size:11px;color:var(--text3)">Source: 1987 Philippine Constitution, Article II Section 15; textams.com — Mandates and Policies on Immunization in the Philippines.</div>
+  </div>
+</section>
+
+<!-- ===== TAB 9: TYPES ===== -->
+<section class="section" id="tab-types">
+  <div class="section-header">
+    <h2 class="section-title">Vaccine Type Classification</h2>
+    <p class="section-desc">Understanding how vaccines are made and why it matters for storage, handling, and nursing practice.</p>
+  </div>
+  <div class="card-grid">
+    <div class="card"><div class="card-title"><span class="badge b-live" style="margin-right:6px">Live attenuated</span></div><div class="card-body">Contains <strong>living but weakened</strong> pathogens passaged in the lab until they can no longer cause disease but still replicate to trigger strong, long-lasting immunity. Usually 1–2 doses. Most heat- and light-sensitive type. Contraindicated in immunocompromised patients.<br><br><strong>EPI examples:</strong> BCG, OPV, MMR/MCV, Rotavirus</div></div>
+    <div class="card"><div class="card-title"><span class="badge b-inact" style="margin-right:6px">Inactivated (killed)</span></div><div class="card-body">Contains <strong>killed whole pathogens</strong> — entire organism killed with formaldehyde or heat. Cannot cause disease. Less immunogenic than live; needs multiple doses and boosters. Freeze-sensitive if adjuvanted.<br><br><strong>EPI examples:</strong> IPV (Salk), wP component of pentavalent</div></div>
+    <div class="card"><div class="card-title"><span class="badge b-toxoid" style="margin-right:6px">Toxoid</span></div><div class="card-body">Contains <strong>inactivated bacterial toxin</strong> — not the organism itself. Chemically detoxified with formaldehyde. Immunity directed against the toxin, not the bacterium. Stable; cannot cause disease. Freeze-sensitive (precipitates).<br><br><strong>EPI examples:</strong> D and T in pentavalent; Td/Tdap</div></div>
+    <div class="card"><div class="card-title"><span class="badge b-recombo" style="margin-right:6px">Recombinant subunit</span></div><div class="card-body">Specific <strong>antigen protein produced in yeast</strong> by inserting the viral gene via recombinant DNA technology. No pathogen present — only the antigen. Not mRNA. Freeze-sensitive (aluminum adjuvant).<br><br><strong>EPI examples:</strong> HepB (monovalent birth dose and in pentavalent)</div></div>
+    <div class="card"><div class="card-title"><span class="badge b-conjugate" style="margin-right:6px">Conjugate subunit</span></div><div class="card-body">Bacterial <strong>polysaccharide linked to a carrier protein</strong> to make it immunogenic in infants under 2 years. Plain polysaccharides fail to stimulate infant immune systems; conjugation to a protein (CRM197, tetanus toxoid) converts to T-cell-dependent response.<br><br><strong>EPI examples:</strong> Hib in pentavalent, PCV13</div></div>
+    <div class="card"><div class="card-title"><span class="badge b-combo" style="margin-right:6px">Combination</span></div><div class="card-body">A single vial containing <strong>multiple vaccine types</strong>. The pentavalent is the most complex combination in EPI — 2 toxoids (D, T) + 1 killed whole-cell bacterium (wP) + 1 recombinant (HepB) + 1 conjugate (Hib) — all in 0.5 mL. Reduces number of injections and improves coverage.<br><br><strong>EPI examples:</strong> Pentavalent (DTwP-HepB-Hib)</div></div>
+  </div>
+  <div style="margin-top:1.5rem;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.4rem">
+    <h3 style="font-family:'DM Serif Display',serif;font-size:1.1rem;margin-bottom:.8rem;color:var(--accent)">Clinical Implications for Nurses and Midwives</h3>
+    <div style="font-size:13px;color:var(--text2);line-height:1.8;display:grid;gap:.5rem">
+      <div><strong style="color:var(--text)">Storage &amp; cold chain:</strong> Live vaccines (BCG, OPV, MMR, Rotavirus) are most sensitive to heat and light. OPV can be frozen and refrozen; BCG and MMR cannot once reconstituted.</div>
+      <div><strong style="color:var(--text)">Open vial policy:</strong> BCG and MMR must be discarded 6 hours after reconstitution — no preservative, live organisms die. Liquid vaccines (pentavalent, HepB, IPV, Td) can be used up to 28 days if WHO conditions are met.</div>
+      <div><strong style="color:var(--text)">Freeze sensitivity:</strong> Vaccines with aluminum adjuvants (pentavalent, HepB, IPV, Td) must NEVER be frozen — adjuvant precipitates and vaccine loses potency permanently. Use shake test to detect previously frozen vaccines.</div>
+      <div><strong style="color:var(--text)">Reactogenicity:</strong> Whole-cell pertussis (wP in DTwP/pentavalent) causes more local reactions and fever than acellular (aP in Tdap) — expected and not a reason to withhold the vaccine.</div>
+      <div><strong style="color:var(--text)">Contraindications:</strong> Live vaccines are contraindicated in immunocompromised patients (SCID, symptomatic HIV) and during pregnancy. Killed/toxoid/subunit vaccines are generally safe in immunocompromised individuals and during pregnancy.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TAB 10: REFERENCES ===== -->
+<section class="section" id="tab-references">
+  <div class="section-header">
+    <h2 class="section-title">References &amp; Sources</h2>
+    <p class="section-desc">All clinical and legal data sourced from official DOH, WHO, and peer-reviewed references.</p>
+  </div>
+  <ol class="ref-list">
+    <li data-n="1.">Department of Health Philippines. <em>Expanded Program on Immunization.</em> DOH CARO. <a href="https://caro.doh.gov.ph/expanded-program-on-immunization/" target="_blank">caro.doh.gov.ph</a></li>
+    <li data-n="2.">Department of Health Philippines. <em>Expanded Program on Immunization.</em> DOH Main. <a href="https://doh.gov.ph/uhc/health-programs/expanded-program-on-immunization/" target="_blank">doh.gov.ph</a></li>
+    <li data-n="3.">PIDSP &amp; PPS. <em>Childhood Immunization Schedule 2024.</em> <a href="https://www.pidsphil.org/home/wp-content/uploads/2024/03/CHILDHOOD-IMMUNIZATION-SCHEDULE-2024.pdf" target="_blank">pidsphil.org</a></li>
+    <li data-n="4.">PIDSP. <em>Childhood Immunization Schedule 2025.</em> <a href="https://www.pidsphil.org/home/wp-content/uploads/2024/11/2025-PIDSP-Immunization-Calendar.pdf" target="_blank">pidsphil.org</a></li>
+    <li data-n="5.">Wikipedia. <em>Expanded Program on Immunization (Philippines).</em> <a href="https://en.wikipedia.org/wiki/Expanded_Program_on_Immunization_(Philippines)" target="_blank">en.wikipedia.org</a> — Source for FIC definition, false contraindications, cold chain monitoring, FEFO system, Wednesday immunization day, EPI history.</li>
+    <li data-n="6.">Republic Act No. 10152 — <em>Mandatory Infants and Children Health Immunization Act of 2011.</em> <a href="https://www.officialgazette.gov.ph/2011/06/21/republic-act-no-10152/" target="_blank">officialgazette.gov.ph</a></li>
+    <li data-n="7.">Presidential Decree No. 996, s. 1976. <a href="https://www.officialgazette.gov.ph/1976/09/16/presidential-decree-no-996-s-1976/" target="_blank">officialgazette.gov.ph</a> — Original EPI law.</li>
+    <li data-n="8.">DOH Administrative Order No. 2021-0005. <em>Guidelines on COVID-19 Vaccination.</em> <a href="https://law.upd.edu.ph/wp-content/uploads/2021/05/DOH-Administrative-Order-No-2021-0005.pdf" target="_blank">law.upd.edu.ph</a> — Source for cold chain definition, AEFI definition, immunization safety.</li>
+    <li data-n="9.">Pharma-Mon. <em>Cold Chain Management Guidelines — Philippines.</em> Based on FDA/BFAD Circular No. 2007-003. <a href="https://pharma-mon.com/drug-storage-monitoring/cold-chain-management-guidelines-philippines/" target="_blank">pharma-mon.com</a></li>
+    <li data-n="10.">WHO. <em>Multi-dose Vial Policy (MDVP).</em> WHO/IVB/14.07. Geneva: WHO, 2014 — Open vial policy and discard timelines.</li>
+    <li data-n="11.">CDC. <em>Principles of Vaccination (Pink Book), Chapter 1.</em> 2024. <a href="https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-1-principles-of-vaccination.html" target="_blank">cdc.gov</a></li>
+    <li data-n="12.">U.S. Dept. of Health &amp; Human Services. <em>Vaccine Types.</em> <a href="https://www.hhs.gov/immunization/basics/types/index.html" target="_blank">hhs.gov</a></li>
+    <li data-n="13.">NIAID, NIH. <em>Vaccine Types.</em> <a href="https://www.niaid.nih.gov/research/vaccine-types" target="_blank">niaid.nih.gov</a></li>
+    <li data-n="14.">WHO. <em>BCG Vaccine Information Sheet — Global Vaccine Safety.</em> <a href="https://cdn.who.int/media/docs/default-source/pvg/global-vaccine-safety/bcg-vaccine-rates-information-sheet.pdf" target="_blank">cdn.who.int</a> — Source for BCG side effects, BCG lymphadenitis, disseminated BCG disease, IRIS.</li>
+    <li data-n="15.">Wikipedia. <em>BCG Vaccine.</em> <a href="https://en.wikipedia.org/wiki/BCG_vaccine" target="_blank">en.wikipedia.org</a> — BCG-oma, Koch phenomenon, osteomyelitis, IRIS, side effect profile.</li>
+    <li data-n="16.">WHO TB Knowledge Sharing. <em>BCG Adverse Reactions 3.2.1.4.</em> <a href="https://tbksp.who.int/en/node/2053" target="_blank">tbksp.who.int</a></li>
+    <li data-n="17.">MIMS Philippines. <em>BCG Vaccine — Intradermal Patient Medicine Information.</em> <a href="https://www.mims.com/philippines/drug/info/bacillus-calmette-guerin-bcg" target="_blank">mims.com</a></li>
+    <li data-n="18.">Venkataraman et al. <em>Management and Outcome of BCG Vaccine Adverse Reactions.</em> PMC. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4582770/" target="_blank">pmc.ncbi.nlm.nih.gov</a></li>
+    <li data-n="19.">Cordero DA. <em>Routine immunization for children in the Philippines: challenges and interventions.</em> Ther Adv Vaccines Immunother. 2024. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11265232/" target="_blank">PMC11265232</a></li>
+    <li data-n="20.">DOH EPI. <em>Expanded Program on Immunization — Introduction of Rotavirus and PCV 2012.</em> <a href="https://doh.gov.ph/uhc/health-programs/expanded-program-on-immunization/" target="_blank">doh.gov.ph</a></li>
+    <li data-n="21.">Parenteam.com.ph. <em>Childhood Immunization Schedule Philippines 2025.</em> <a href="https://www.parenteam.com.ph/article/childhood-immunization-schedule" target="_blank">parenteam.com.ph</a> — Rotavirus intussusception risk, age limits, RotaTeq vs Rotarix schedule.</li>
+    <li data-n="22.">University of Portsmouth. <em>Module 2: Types of Vaccine and Adverse Reactions.</em> <a href="https://www.port.ac.uk/sites/default/files/2023-01/Part-2.pdf" target="_blank">port.ac.uk</a></li>
+    <li data-n="23.">Senate of the Philippines Legislative Reference Bureau. <em>Immunization laws index.</em> <a href="https://ldr.senate.gov.ph/subject/immunization" target="_blank">ldr.senate.gov.ph</a></li>
+    <li data-n="24.">Proclamation No. 6, s. 1986. <em>Implementing a United Nations Goal on Universal Child Immunization by 1990.</em> Official Gazette. <a href="https://www.officialgazette.gov.ph/1986/04/03/proclamation-no-6-s-1986/" target="_blank">officialgazette.gov.ph</a></li>
+    <li data-n="25.">Proclamation No. 46, s. 1992. <em>Reaffirming the Commitment to the Universal Child and Mother Immunization Goal by Launching the Polio Eradication Project.</em> Official Gazette. <a href="https://mirror.officialgazette.gov.ph/1992/09/16/proclamation-no-46-s-1992/" target="_blank">mirror.officialgazette.gov.ph</a>; Philippine Commission on Women. <a href="https://pcw.gov.ph/proclamation-no-46-launching-of-the-polio-eradication-project/" target="_blank">pcw.gov.ph</a></li>
+    <li data-n="26.">Proclamation No. 147, s. 1993. <em>Declaring National Immunization Days (NIDs).</em> Official Gazette. <a href="https://www.officialgazette.gov.ph/1993/03/03/proclamation-no-147-s-1993/" target="_blank">officialgazette.gov.ph</a></li>
+    <li data-n="27.">CDC MMWR. <em>National Immunization Days and Status of Poliomyelitis Eradication — Philippines, 1993.</em> <a href="https://www.cdc.gov/mmwr/preview/mmwrhtml/00023565.htm" target="_blank">cdc.gov</a> — Philippines as first Western Pacific country to conduct NIDs with OPV.</li>
+    <li data-n="28.">PIDSP. <em>Isoniazid Preventive Therapy (IPT) — Guidelines 2016.</em> Josefina Cadorna-Carlos, MD. <a href="https://www.pidsphil.org/pdf/2016/16LEC-14-IPT-2016(PIDSP)-Dr-J-Carlos.pdf" target="_blank">pidsphil.org</a> — INH prophylaxis in TB contacts and newborns of TB mothers.</li>
+    <li data-n="29.">Prabhu M, et al. <em>Management of newborn infant born to mother suffering from tuberculosis: Current recommendations &amp; gaps in knowledge.</em> PMC4181157. 2014. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4181157/" target="_blank">pmc.ncbi.nlm.nih.gov</a> — INH prophylaxis in neonates, BCG timing, INH dose.</li>
+    <li data-n="30.">WHO TB Knowledge Sharing Platform. <em>Recommended TPT Regimens — Section 5.1: Newborns of TB mothers.</em> <a href="https://tbksp.who.int/en/node/1271" target="_blank">tbksp.who.int</a> — Delay BCG until 2 weeks after TPT completion; pyridoxine with INH.</li>
+    <li data-n="31.">DOH Philippines / WHO / JICA. <em>Comprehensive and Unified Policy for TB Control in the Philippines.</em> <a href="https://www.philhealth.gov.ph/partners/providers/pdf/ComprehensiveUnifiedPolicy_TB.pdf" target="_blank">philhealth.gov.ph</a> — BCG birth dose, INH use in TB-exposed children.</li>
+    <li data-n="32.">Philippine Society for Microbiology and Infectious Diseases (PSMID), et al. <em>2016 Philippine Clinical Practice Guidelines for Tuberculosis.</em> <a href="https://www.psmid.org/wp-content/uploads/2020/03/CPG-TB-2016.pdf" target="_blank">psmid.org</a> — INH-induced neuropathy, BCG re-vaccination not recommended.</li>
+    <li data-n="33.">WHO. <em>Implementing the WHO Stop TB Strategy: Isoniazid Preventive Therapy.</em> NCBI Bookshelf NBK310749. <a href="https://www.ncbi.nlm.nih.gov/books/NBK310749/" target="_blank">ncbi.nlm.nih.gov</a> — IPT for PLHIV and TB contacts; INH 5 mg/kg/day for 6–9 months.</li>
+    <li data-n="34.">WHO Global Health Observatory. <em>Tetanus Protection for Neonates — Indicator Metadata.</em> <a href="https://www.who.int/data/gho/indicator-metadata-registry/imr-details/3207" target="_blank">who.int</a> — TT1 no protection; TT2 = 3 years; TT3 = 5 years; TT4 = 10 years; TT5 = lifetime.</li>
+    <li data-n="35.">WHO. <em>Maternal and Neonatal Tetanus Elimination — The Strategies.</em> <a href="https://www.who.int/initiatives/maternal-and-neonatal-tetanus-elimination-(mnte)/the-strategies" target="_blank">who.int</a> — 5-dose TT/Td schedule for women; MNTE definition and strategies.</li>
+    <li data-n="36.">WHO. <em>Tetanus (health topic).</em> <a href="https://www.who.int/health-topics/tetanus" target="_blank">who.int</a> — Neonatal tetanus prevention through maternal immunization; passive antibody transfer.</li>
+    <li data-n="37.">WHO SAGE. <em>WHO Recommended Tetanus-Toxoid Series — Vaccination Schedules for Preventing Maternal and Neonatal Tetanus.</em> SAGE October 2016. <a href="https://terrance.who.int/mediacentre/data/sage/SAGE_Docs_Ppt_Oct2016/7_session_tetanus/Oct2016_session7_vax_sch_for_tetanus.pdf" target="_blank">terrance.who.int</a></li>
+    <li data-n="38.">Measure Evaluation. <em>Percent of Women Who Received at Least Two Doses of Tetanus Toxoid (TT2+).</em> <a href="https://www.measureevaluation.org/rbf/indicator-collections/service-use-and-coverage-indicators/percent-of-women-who-received-at-least-two-doses/" target="_blank">measureevaluation.org</a> — CPAB indicator; TT2+ definition; WHO 5-dose schedule.</li>
+    <li data-n="39.">DOH EPI / CALABARZON. <em>Expanded Program for Immunization — About.</em> <a href="https://dohcalabarzonepi.weebly.com/about.html" target="_blank">dohcalabarzonepi.weebly.com</a> — CPAB indicator; TT2+ coverage; neonatal tetanus high-risk areas Philippines.</li>
+    <li data-n="40.">1987 Philippine Constitution, Article II, Section 15. — Constitutional basis for all health and immunization legislation. Cited in: textams.com. <em>Mandates and Policies on Immunization in the Philippines.</em></li>
+  </ol>
+  <div class="ref-note">This guide is intended as a quick reference for trained health workers, nursing students, and midwives in the Philippines. It does not replace official DOH protocols, manufacturer package inserts, or clinical judgment. Vaccine formulations, schedules, and laws may be updated. Always consult current DOH EPI guidelines, PIDSP immunization calendars, and the package insert of the specific product dispensed.</div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  Philippine EPI Vaccine Reference Guide &mdash; Based on DOH EPI Guidelines, RA 10152, PD 996, &amp; WHO Standards &mdash; For educational use by health workers
+</footer>
+
+<script>
+document.querySelectorAll('.nav-tab').forEach(tab => {
+  tab.addEventListener('click', function() {
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    this.classList.add('active');
+    document.getElementById('tab-' + this.dataset.tab).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    const f = this.dataset.filter;
+    document.querySelectorAll('#detail-table tbody tr').forEach(row => {
+      if (row.classList.contains('sec-divider')) { row.style.display = ''; return; }
+      if (f === 'all') { row.style.display = ''; return; }
+      const cats = (row.dataset.cat || '').split(' ');
+      row.style.display = cats.includes(f) ? '' : 'none';
+    });
+    const rows = [...document.querySelectorAll('#detail-table tbody tr')];
+    rows.forEach((row, i) => {
+      if (!row.classList.contains('sec-divider')) return;
+      let any = false;
+      for (let j = i+1; j < rows.length; j++) {
+        if (rows[j].classList.contains('sec-divider')) break;
+        if (rows[j].style.display !== 'none') { any = true; break; }
+      }
+      row.style.display = any ? '' : 'none';
+    });
+  });
+});
+
+function toggleSE(header) {
+  const body = header.nextElementSibling;
+  const arrow = header.querySelector('span:last-child');
+  body.classList.toggle('open');
+  arrow.textContent = body.classList.contains('open') ? '▲' : '▼';
+}
+</script>
+</body>
+</html>
